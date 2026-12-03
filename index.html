@@ -1,1 +1,1534 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARK101 • ETIHAD AURA LIQUID GLASS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --city-sky: #6CABDD;
+            --city-navy: #1C2C5B;
+            --city-deep: #060D1F;
+            --city-gold: #D4AF37;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.22);
+            --glass-highlight: rgba(255, 255, 255, 0.35);
+            --spring-ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --bounce-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
 
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--city-deep);
+            color: #F8FAFC;
+            min-height: 100vh;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Outfit', 'Inter', sans-serif;
+        }
+
+        /* Liquid Background Mesh & Floating Orbs */
+        .liquid-canvas-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: radial-gradient(circle at 15% 15%, #162B5C 0%, #070E20 45%, #030711 100%);
+            overflow: hidden;
+        }
+
+        .liquid-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(75px);
+            opacity: 0.65;
+            animation: floatOrb 18s infinite alternate ease-in-out;
+            will-change: transform;
+        }
+
+        .orb-1 {
+            width: 45vw;
+            height: 45vw;
+            max-width: 580px;
+            max-height: 580px;
+            background: radial-gradient(circle, #6CABDD 0%, rgba(108, 171, 221, 0) 70%);
+            top: -10%;
+            left: -8%;
+            animation-duration: 20s;
+        }
+
+        .orb-2 {
+            width: 40vw;
+            height: 40vw;
+            max-width: 520px;
+            max-height: 520px;
+            background: radial-gradient(circle, #2563EB 0%, rgba(28, 44, 91, 0) 70%);
+            bottom: -12%;
+            right: -6%;
+            animation-duration: 24s;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 28vw;
+            height: 28vw;
+            max-width: 360px;
+            max-height: 360px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.45) 0%, rgba(212, 175, 55, 0) 70%);
+            top: 42%;
+            left: 52%;
+            animation-duration: 16s;
+            animation-delay: -9s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            50% { transform: translate(4vw, 3vh) scale(1.08) rotate(8deg); }
+            100% { transform: translate(-3vw, 5vh) scale(0.95) rotate(-6deg); }
+        }
+
+        /* iOS / visionOS Liquid Glass Surfaces */
+        .liquid-glass {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 100%);
+            backdrop-filter: blur(28px) saturate(190%);
+            -webkit-backdrop-filter: blur(28px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.45),
+                inset 0 1px 1px rgba(255, 255, 255, 0.4),
+                inset 0 -1px 2px rgba(108, 171, 221, 0.15);
+            transition: transform 0.35s var(--spring-ease), box-shadow 0.35s var(--spring-ease), border-color 0.35s ease;
+        }
+
+        .liquid-glass-pill {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            transition: all 0.3s var(--bounce-ease);
+        }
+
+        .liquid-glass-pill:hover {
+            transform: translateY(-2px) scale(1.02);
+            border-color: rgba(108, 171, 221, 0.65);
+            box-shadow: 0 12px 30px rgba(108, 171, 221, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+        }
+
+        .liquid-glass-pill:active {
+            transform: scale(0.97);
+        }
+
+        /* Option Cards Liquid Glass */
+        .option-glass {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%);
+            backdrop-filter: blur(18px) saturate(170%);
+            -webkit-backdrop-filter: blur(18px) saturate(170%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            transition: all 0.32s var(--spring-ease);
+            cursor: pointer;
+        }
+
+        .option-glass::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.65s ease;
+            pointer-events: none;
+        }
+
+        .option-glass:hover:not(.option-disabled):not(.option-correct):not(.option-wrong) {
+            transform: translateX(6px) scale(1.01);
+            background: linear-gradient(135deg, rgba(108, 171, 221, 0.22) 0%, rgba(28, 44, 91, 0.28) 100%);
+            border-color: rgba(108, 171, 221, 0.75);
+            box-shadow: 0 10px 28px rgba(108, 171, 221, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+        }
+
+        .option-glass:hover::before {
+            left: 140%;
+        }
+
+        /* Wrong Choice State (Shake + Crimson Glass) */
+        .option-wrong {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.28) 0%, rgba(127, 29, 29, 0.35) 100%) !important;
+            border-color: rgba(248, 113, 113, 0.85) !important;
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.35), inset 0 1px 1px rgba(255, 200, 200, 0.4) !important;
+            animation: liquidShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+            cursor: not-allowed;
+            opacity: 0.88;
+        }
+
+        /* Correct Choice State (Sky Blue + Emerald + Gold Aura) */
+        .option-correct {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.35) 0%, rgba(108, 171, 221, 0.4) 100%) !important;
+            border-color: #6EE7B7 !important;
+            box-shadow: 
+                0 0 35px rgba(16, 185, 129, 0.5),
+                0 0 60px rgba(108, 171, 221, 0.35),
+                inset 0 1px 2px rgba(255, 255, 255, 0.7) !important;
+            transform: scale(1.015);
+        }
+
+        @keyframes liquidShake {
+            10%, 90% { transform: translate3d(-3px, 0, 0); }
+            20%, 80% { transform: translate3d(5px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-7px, 0, 0); }
+            40%, 60% { transform: translate3d(7px, 0, 0); }
+        }
+
+        /* Aura Screen Border Glow */
+        .aura-frame {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            transition: box-shadow 0.6s ease, opacity 0.6s ease;
+        }
+
+        .aura-level-1 {
+            box-shadow: inset 0 0 40px rgba(108, 171, 221, 0.25);
+        }
+
+        .aura-level-2 {
+            box-shadow: inset 0 0 70px rgba(108, 171, 221, 0.48), inset 0 0 20px rgba(255, 255, 255, 0.25);
+        }
+
+        .aura-level-3 {
+            box-shadow: inset 0 0 95px rgba(212, 175, 55, 0.55), inset 0 0 45px rgba(108, 171, 221, 0.65);
+            animation: auraPulse 2s infinite alternate ease-in-out;
+        }
+
+        @keyframes auraPulse {
+            0% { opacity: 0.75; }
+            100% { opacity: 1; }
+        }
+
+        /* Aura Milestone Floating Toast Animation */
+        .aura-toast-popup {
+            animation: auraToastBoom 1.15s var(--bounce-ease) forwards;
+        }
+
+        @keyframes auraToastBoom {
+            0% { opacity: 0; transform: translate(-50%, -25%) scale(0.6); }
+            25% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+            75% { opacity: 1; transform: translate(-50%, -54%) scale(1.0); }
+            100% { opacity: 0; transform: translate(-50%, -72%) scale(0.95); }
+        }
+
+        /* Smooth Question Card Transition */
+        .card-enter {
+            animation: cardSlideIn 0.42s var(--spring-ease) forwards;
+        }
+
+        @keyframes cardSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(108, 171, 221, 0.35);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(108, 171, 221, 0.65);
+        }
+
+        /* Voice Speaking Wave Indicator */
+        .voice-wave-bar {
+            width: 3px;
+            border-radius: 99px;
+            background: #6EE7B7;
+            height: 6px;
+            transition: height 0.15s ease;
+        }
+        .voice-speaking .voice-wave-bar:nth-child(1) { animation: voicePulse 0.45s infinite alternate; }
+        .voice-speaking .voice-wave-bar:nth-child(2) { animation: voicePulse 0.35s infinite alternate 0.12s; }
+        .voice-speaking .voice-wave-bar:nth-child(3) { animation: voicePulse 0.5s infinite alternate 0.24s; }
+
+        @keyframes voicePulse {
+            0% { height: 4px; background: #6CABDD; }
+            100% { height: 14px; background: #34D399; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-400/30 selection:text-white">
+
+    <!-- Dynamic Liquid Background -->
+    <div class="liquid-canvas-bg">
+        <div class="liquid-orb orb-1"></div>
+        <div class="liquid-orb orb-2"></div>
+        <div class="liquid-orb orb-3"></div>
+    </div>
+
+    <!-- Particle Canvas for Aura Explosions -->
+    <canvas id="auraCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- Screen Edge Aura Frame -->
+    <div id="auraFrame" class="aura-frame aura-level-1"></div>
+
+    <!-- Clean Apple Liquid Glass Aura Toast (No SIUUU) -->
+    <div id="auraToastOverlay" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-50 hidden">
+        <div class="px-7 py-3.5 rounded-3xl liquid-glass border border-sky-300/60 text-center shadow-2xl">
+            <div class="text-[11px] font-extrabold tracking-[0.25em] text-sky-300 uppercase mb-0.5">ETIHAD PRECISION</div>
+            <div id="auraToastValue" class="text-2xl sm:text-3xl font-black tracking-tight bg-gradient-to-r from-white via-sky-200 to-amber-300 bg-clip-text text-transparent">
+                +125 AURA ✨
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col gap-4 sm:gap-6 relative z-10">
+
+        <!-- TOP LIQUID GLASS COMMAND BAR -->
+        <header class="liquid-glass rounded-3xl p-3.5 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand & Man City Crest Vibe -->
+            <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#6CABDD] via-[#2B5B9E] to-[#1C2C5B] p-0.5 shadow-lg shadow-sky-500/30 flex-shrink-0">
+                    <div class="w-full h-full rounded-[14px] bg-[#0B1633]/80 backdrop-blur-md flex items-center justify-center relative overflow-hidden">
+                        <!-- Custom Man City Inspired Ship/Shield Emblem SVG -->
+                        <svg class="w-7 h-7 text-[#6CABDD]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" stroke="#D4AF37" fill="rgba(108,171,221,0.2)"/>
+                            <path d="M7 13H17L15.5 16.5H8.5L7 13Z" fill="#6CABDD"/>
+                            <path d="M12 6V12M9 8.5H15" stroke="#FFFFFF" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-black tracking-tight text-white">MARK101 <span class="text-[#6CABDD]">ETIHAD</span></h1>
+                        <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40">AURA MAX</span>
+                    </div>
+                    <p class="text-xs text-slate-300/80 font-medium">Marketing Căn Bản • 227 Câu Chuẩn PDF</p>
+                </div>
+            </div>
+
+            <!-- Aura Meter & Rank Pill -->
+            <div class="flex items-center gap-2.5 sm:gap-4 flex-wrap">
+                <div class="liquid-glass-pill rounded-2xl px-3.5 py-2 flex items-center gap-3">
+                    <div>
+                        <div class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">Aura Rank</div>
+                        <div id="auraRankText" class="text-xs sm:text-sm font-extrabold text-white">Rookie Etihad</div>
+                    </div>
+                    <div class="h-7 w-[1px] bg-white/15"></div>
+                    <div class="text-right">
+                        <div class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Aura Points</div>
+                        <div id="auraPointsText" class="text-sm sm:text-base font-black text-amber-300 tabular-nums">0</div>
+                    </div>
+                    <div class="h-7 w-[1px] bg-white/15"></div>
+                    <div class="text-center">
+                        <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">Streak</div>
+                        <div id="streakText" class="text-sm sm:text-base font-black text-emerald-300 tabular-nums">0 🔥</div>
+                    </div>
+                </div>
+
+                <!-- Voice Explanation & SFX Controls -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button id="voiceToggleBtn" onclick="toggleVoiceExplain()" class="liquid-glass-pill rounded-2xl px-3.5 py-2.5 text-xs font-extrabold text-emerald-200 border-emerald-400/40 cursor-pointer flex items-center gap-2" title="Bật/Tắt giọng nói giải thích tự động khi trả lời đúng">
+                        <div id="voiceWaveIndicator" class="flex items-end gap-[2px] h-3.5">
+                            <span class="voice-wave-bar"></span>
+                            <span class="voice-wave-bar"></span>
+                            <span class="voice-wave-bar"></span>
+                        </div>
+                        <span id="voiceToggleLabel">🗣️ Giải thích giọng nói: BẬT</span>
+                    </button>
+
+                    <!-- SFX Toggle -->
+                    <button id="sfxToggleBtn" onclick="toggleSfx()" class="liquid-glass-pill rounded-2xl p-2.5 text-xs font-bold text-white cursor-pointer" title="Bật/Tắt hiệu ứng âm thanh đúng/sai">
+                        🔔
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- MODE SELECTOR & CHAPTER NAVIGATION -->
+        <div class="liquid-glass rounded-3xl p-3 sm:p-4 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Primary Modes -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="modeChapterBtn" onclick="setMode('chapter')" class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer bg-gradient-to-r from-[#6CABDD] to-[#3B82F6] text-slate-950 shadow-lg shadow-sky-500/30">
+                        📚 Ôn Theo Chương
+                    </button>
+                    <button id="modeExam50Btn" onclick="startRandom50Exam()" class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer liquid-glass-pill text-amber-300 border-amber-400/40">
+                        ⚡ Thi Thử 50 Câu Ngẫu Nhiên
+                    </button>
+                    <button id="modeAllBtn" onclick="setMode('all')" class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer liquid-glass-pill text-slate-200">
+                        🌐 Toàn Bộ 227 Câu
+                    </button>
+                </div>
+
+                <!-- Part Filter (MCQ vs True/False) -->
+                <div id="partFilterContainer" class="flex items-center gap-1.5 bg-black/25 p-1 rounded-2xl border border-white/10">
+                    <button id="filterAll" onclick="setPartFilter('ALL')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white/25 text-white transition cursor-pointer">Tất cả</button>
+                    <button id="filterMcq" onclick="setPartFilter('MCQ')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">I. Trắc nghiệm</button>
+                    <button id="filterTf" onclick="setPartFilter('TF')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">II. Đúng / Sai</button>
+                </div>
+            </div>
+
+            <!-- Horizontal Scrollable Chapter Pills -->
+            <div id="chapterTabs" class="flex items-center gap-2 overflow-x-auto pb-1 pt-1">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+
+        <!-- MAIN WORKSPACE GRID -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
+
+            <!-- LEFT / CENTER QUIZ ARENA (8 cols on lg) -->
+            <main class="lg:col-span-8 flex flex-col gap-4">
+
+                <!-- Exam Status Banner (Visible only in Exam 50 mode) -->
+                <div id="examBanner" class="hidden liquid-glass rounded-3xl p-4 border-amber-400/40 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-3 h-3 rounded-full bg-amber-400 animate-ping"></span>
+                        <div>
+                            <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Chế Độ Thi Thử 50 Câu Ngẫu Nhiên</div>
+                            <div class="text-xs text-slate-300">Hoàn thành: <span id="examAnsweredCount" class="font-bold text-white">0</span>/50 câu</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="px-3.5 py-1.5 rounded-xl bg-black/35 border border-white/15 font-mono text-base font-black text-sky-300" id="examTimer">45:00</div>
+                        <button onclick="finishExam50()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-amber-500/30 hover:brightness-110 transition cursor-pointer">
+                            Nộp Bài & Chấm Điểm
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question Card -->
+                <div id="questionCard" class="liquid-glass rounded-[30px] p-5 sm:p-8 card-enter relative overflow-hidden">
+                    <!-- Subtle Glossy Top Reflection -->
+                    <div class="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-white/[0.07] to-transparent pointer-events-none"></div>
+
+                    <!-- Meta Header -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span id="qChapterBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#6CABDD]/20 text-[#6CABDD] border border-[#6CABDD]/40">
+                                Chương 1
+                            </span>
+                            <span id="qPartBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-slate-200 border border-white/15">
+                                Phần I: Trắc nghiệm
+                            </span>
+                        </div>
+                        <div class="text-xs sm:text-sm font-extrabold text-slate-300">
+                            Câu <span id="qCurrentNum" class="text-white text-base">1</span> / <span id="qTotalNum">25</span>
+                        </div>
+                    </div>
+
+                    <!-- Question Text -->
+                    <h2 id="questionText" class="text-lg sm:text-xl font-bold leading-relaxed text-white mb-6">
+                        Đang tải dữ liệu câu hỏi...
+                    </h2>
+
+                    <!-- Options Stack -->
+                    <div id="optionsContainer" class="flex flex-col gap-3">
+                        <!-- Options injected here -->
+                    </div>
+
+                    <!-- Feedback & Explanation Box (Revealed when Solved) -->
+                    <div id="feedbackBox" class="hidden mt-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-sky-500/15 to-indigo-500/15 border border-emerald-400/40 backdrop-blur-md">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span id="feedbackTitle" class="text-sm font-black text-emerald-300 flex items-center gap-2">
+                                ✨ CHÍNH XÁC! +AURA ETIHAD
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="replayCurrentExplanation()" class="px-2.5 py-1 rounded-full bg-emerald-400/20 hover:bg-emerald-400/35 border border-emerald-300/50 text-emerald-200 text-xs font-extrabold transition cursor-pointer flex items-center gap-1" title="Nghe lại giọng đọc giải thích">
+                                    🔊 Nghe giải thích
+                                </button>
+                                <span id="attemptBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-sky-200">
+                                    Lần chọn đầu tiên!
+                                </span>
+                            </div>
+                        </div>
+                        <p id="explanationText" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+                    </div>
+
+                    <!-- Bottom Navigation Controls -->
+                    <div class="mt-7 pt-5 border-t border-white/15 flex items-center justify-between gap-3">
+                        <button onclick="prevQuestion()" id="prevBtn" class="liquid-glass-pill px-4 sm:px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-white flex items-center gap-2 cursor-pointer disabled:opacity-40">
+                            ← Câu trước
+                        </button>
+
+                        <div class="flex items-center gap-2">
+                            <button onclick="resetCurrentChapterProgress()" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer" title="Làm lại từ đầu phần này">
+                                ↻ Làm lại
+                            </button>
+                            <button onclick="nextQuestion()" id="nextBtn" class="px-5 sm:px-6 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-[#6CABDD] to-[#3B82F6] text-slate-950 shadow-lg shadow-sky-500/25 hover:brightness-110 transition flex items-center gap-2 cursor-pointer">
+                                Câu tiếp theo →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exam Result Modal/Card (Shown after finishing 50-question test) -->
+                <div id="examResultCard" class="hidden liquid-glass rounded-[30px] p-6 sm:p-8 border-2 border-amber-400/50 card-enter">
+                    <div class="text-center mb-6">
+                        <div class="inline-block px-4 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-black uppercase tracking-widest mb-2">
+                            KẾT QUẢ ĐỀ THI 50 CÂU NGẪU NHIÊN
+                        </div>
+                        <h3 id="examFinalScore" class="text-4xl sm:text-5xl font-black text-white mb-2">0 / 50</h3>
+                        <p id="examFinalMessage" class="text-sm text-sky-300 font-semibold"></p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 mb-6 text-center">
+                        <div class="p-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-400/30">
+                            <div class="text-xs text-emerald-300 font-bold">Đúng Ngay Lần 1</div>
+                            <div id="resFirstTry" class="text-2xl font-black text-white mt-1">0</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-sky-500/15 border border-sky-400/30">
+                            <div class="text-xs text-sky-300 font-bold">Điểm Hệ 10</div>
+                            <div id="resScale10" class="text-2xl font-black text-white mt-1">0.0</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-amber-500/15 border border-amber-400/30">
+                            <div class="text-xs text-amber-300 font-bold">Aura Kiếm Được</div>
+                            <div id="resAuraEarned" class="text-2xl font-black text-amber-300 mt-1">+0</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="startRandom50Exam()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#6CABDD] to-[#3B82F6] text-slate-950 font-extrabold text-sm shadow-lg cursor-pointer">
+                            ⚡ Tạo Đề 50 Câu Mới
+                        </button>
+                        <button onclick="closeExamResult()" class="liquid-glass-pill px-6 py-3 rounded-2xl text-white font-bold text-sm cursor-pointer">
+                            Xem Lại Chi Tiết Từng Câu
+                        </button>
+                    </div>
+                </div>
+            </main>
+
+            <!-- RIGHT SIDEBAR: QUESTION MATRIX & AURA STATS (4 cols on lg) -->
+            <aside class="lg:col-span-4 flex flex-col gap-4">
+                <!-- Progress & Aura Card -->
+                <div class="liquid-glass rounded-3xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Tiến Độ Chinh Phục</span>
+                        <span id="progressPercentText" class="text-xs font-black text-white">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-black/40 overflow-hidden p-0.5 border border-white/10">
+                        <div id="progressBarFill" class="h-full rounded-full bg-gradient-to-r from-[#6CABDD] via-sky-300 to-[#D4AF37] transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <div class="mt-3 flex items-center justify-between text-xs text-slate-300">
+                        <span>Đã giải đúng: <strong id="solvedCountText" class="text-emerald-300">0</strong></span>
+                        <span>Còn lại: <strong id="remainingCountText" class="text-white">0</strong></span>
+                    </div>
+                </div>
+
+                <!-- Question Matrix Grid -->
+                <div class="liquid-glass rounded-3xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-white">Bảng Điều Hướng Câu Hỏi</h3>
+                        <span class="text-[11px] text-slate-400">Chạm để nhảy câu</span>
+                    </div>
+                    <div id="questionMatrix" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-1.5 max-h-[340px] overflow-y-auto pr-1">
+                        <!-- Number buttons injected by JS -->
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-300">
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Đã đúng</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span> Từng chọn sai</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span> Đang làm</span>
+                    </div>
+                </div>
+
+                <!-- Aura Ranks Legend -->
+                <div class="liquid-glass rounded-3xl p-4 sm:p-5">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-2.5">Cấp Bậc Etihad Aura</h3>
+                    <div class="space-y-1.5 text-xs">
+                        <div class="flex justify-between text-slate-300"><span>0 - 499 Aura</span><span class="font-bold text-white">Rookie Etihad</span></div>
+                        <div class="flex justify-between text-slate-300"><span>500 - 1,499 Aura</span><span class="font-bold text-sky-300">Pep's Tactician</span></div>
+                        <div class="flex justify-between text-slate-300"><span>1,500 - 2,999 Aura</span><span class="font-bold text-emerald-300">Haaland Beast</span></div>
+                        <div class="flex justify-between text-slate-300"><span>3,000 - 4,999 Aura</span><span class="font-bold text-purple-300">De Bruyne Maestro</span></div>
+                        <div class="flex justify-between text-slate-300"><span>5,000+ Aura</span><span class="font-black text-amber-300">ETIHAD GOD AURA 👑</span></div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. COMPLETE MARK101 QUESTION BANK (ALL 9 CHAPTERS - MCQ & TRUE/FALSE)
+        // =========================================================================
+        const CHAPTER_NAMES = {
+            1: "Chương 1: Bản Chất Của Marketing",
+            2: "Chương 2: Hệ Thống Thông Tin & Nghiên Cứu MKT",
+            3: "Chương 3: Môi Trường Marketing",
+            4: "Chương 4: Hành Vi Mua Của Khách Hàng",
+            5: "Chương 5: Phân Đoạn, Mục Tiêu & Định Vị (STP)",
+            6: "Chương 6: Các Quyết Định Về Sản Phẩm",
+            7: "Chương 7: Các Quyết Định Về Giá Bán",
+            8: "Chương 8: Các Quyết Định Về Phân Phối",
+            9: "Chương 9: Các Quyết Định Về Xúc Tiến Hỗn Hợp"
+        };
+
+        const QUESTION_BANK = [
+            // ================= CHƯƠNG 1 =================
+            { id: "c1_m1", ch: 1, type: "MCQ", q: "1. Trong một tình huống marketing cụ thể thì marketing là công việc của:", opts: ["a. Người bán", "b. Người mua", "c. Đồng thời của cả người bán và người mua", "d. Bên nào tích cực hơn trong việc tìm cách trao đổi với bên kia."], ans: 3, exp: "Trong tình huống trao đổi marketing cụ thể, bên nào tích cực chủ động hơn trong việc tìm kiếm sự trao đổi với bên kia thì bên đó đang làm công việc Marketing." },
+            { id: "c1_m2", ch: 1, type: "MCQ", q: "2. Bạn đang chọn hình thức giải trí cho 2 ngày nghỉ cuối tuần sắp tới. Sự lựa chọn đó được quyết định bởi:", opts: ["a. Sự ưa thích của cá nhân bạn", "b. Giá tiền của từng loại hình giải trí", "c. Giá trị của từng loại hình giải trí", "d. Tất cả các điều nêu trên"], ans: 3, exp: "Người tiêu dùng lựa chọn dựa trên giá trị dành cho khách hàng (sự ưa thích/lợi ích cảm nhận so với chi phí/giá tiền bỏ ra)." },
+            { id: "c1_m3", ch: 1, type: "MCQ", q: "3. Quan điểm marketing định hướng sản xuất cho rằng người tiêu dùng sẽ ưa thích những sản phẩm:", opts: ["a. Được bán rộng rãi với giá hạ", "b. Được sản xuất bằng dây chuyền công nghệ cao.", "c. Có kiểu dáng độc đáo", "d. Có nhiều tính năng mới."], ans: 0, exp: "Quan điểm trọng sản xuất cho rằng người tiêu dùng ưa thích các sản phẩm có sẵn rộng rãi và giá cả phải chăng (giá hạ)." },
+            { id: "c1_m4", ch: 1, type: "MCQ", q: "4. Có thể nói rằng:", opts: ["a. Marketing và bán hàng là 2 thuật ngữ đồng nghĩa.", "b. Marketing và bán hàng là 2 thuật ngữ khác biệt nhau.", "c. Bán hàng bao gồm cả Marketing", "d. Marketing bao gồm cả hoạt động bán hàng."], ans: 3, exp: "Bán hàng chỉ là một chức năng/một phần trong toàn bộ tiến trình Marketing rộng lớn." },
+            { id: "c1_m5", ch: 1, type: "MCQ", q: "5. Mong muốn của con người sẽ trở thành yêu cầu khi có:", opts: ["a. Nhu cầu", "b. Sản phẩm", "c. Năng lực mua sắm", "d. Ước muốn"], ans: 2, exp: "Yêu cầu (Demands) là mong muốn của con người được hỗ trợ bởi khả năng thanh toán (năng lực mua sắm)." },
+            { id: "c1_m6", ch: 1, type: "MCQ", q: "6. Sự hài lòng của khách hàng sau khi sử dụng hàng hoá tuỳ thuộc vào:", opts: ["a. Giá của hàng hoá đó cao hay thấp", "b. Kỳ vọng của người tiêu dùng về sản phẩm đó", "c. So sánh giữa giá trị tiêu dùng và kì vọng về sản phẩm.", "d. So sánh giữa giá trị tiêu dùng và sự hoàn thiện của sản phẩm."], ans: 2, exp: "Sự hài lòng là mức độ trạng thái cảm giác của một người bắt nguồn từ việc so sánh kết quả thu được từ sản phẩm với những kỳ vọng của họ." },
+            { id: "c1_m7", ch: 1, type: "MCQ", q: "7. Trong những điều kiện nêu ra dưới đây, điều kiện nào không nhất thiết phải thoả mãn mà sự trao đổi tự nguyện vẫn diễn ra:", opts: ["a. Ít nhất phải có 2 bên", "b. Phải có sự trao đổi tiền giữa hai bên", "c. Mỗi bên phải khả năng giao tiếp và giao hàng", "d. Mỗi bên được tự do chấp nhận hoặc từ chối đề nghị (chào hàng) của bên kia.", "e. Mỗi bên đều tin tưởng việc giao dịch với bên kia là hợp lý."], ans: 1, exp: "Trao đổi không nhất thiết phải dùng tiền (có thể là hàng đổi hàng - barter)." },
+            { id: "c1_m8", ch: 1, type: "MCQ", q: "8. Câu nói nào dưới đây thể hiện đúng nhất triết lý kinh doanh theo định hướng Marketing?", opts: ["a. Chúng ta đang cố gắng bán cho khách hàng những sản phẩm hoàn hảo.", "b. Khách hàng đang cần sản phẩm A, hãy sản xuất và bán cho khách hàng sản phẩm A", "c. Chi phí cho nguyên vật liệu đầu vào của sản phẩm B đang rất cao, hãy cố giảm nó để bán được nhiều sản phẩm B với giá rẻ hơn.", "d. Doanh số đang giảm, hãy tập trung mọi nguồn lực để đẩy mạnh bán hàng."], ans: 1, exp: "Triết lý Marketing xuất phát từ nhu cầu của khách hàng mục tiêu: tìm ra nhu cầu và thỏa mãn nó tốt hơn đối thủ." },
+            { id: "c1_m9", ch: 1, type: "MCQ", q: "9. Theo quan điểm Marketing thị trường của doanh nghiệp là:", opts: ["a. Tập hợp của cả người mua và người bán 1 sản phẩm nhất định", "b. Tập hợp người đã mua hàng của doanh nghiệp", "c. Tập hợp của những người mua thực tế và tiềm ẩn", "d. Tập hợp của những người sẽ mua hàng của doanh nghiệp trong tương lai.", "e. Không câu nào đúng."], ans: 2, exp: "Trong Marketing, thị trường là tập hợp tất cả những người mua thực tế và người mua tiềm ẩn đối với một sản phẩm hay dịch vụ." },
+            { id: "c1_m10", ch: 1, type: "MCQ", q: "10. Trong các khái niệm dưới đây, khái niệm nào không phải là triết lý về quản trị Marketing đã được bàn đến trong sách?", opts: ["a. Sản xuất", "b. Sản phẩm", "c. Dịch vụ", "d. Marketing", "e. Bán hàng"], ans: 2, exp: "5 quan điểm quản trị Marketing cơ bản gồm: Sản xuất, Sản phẩm, Bán hàng, Marketing và Marketing đạo đức xã hội (không có 'Dịch vụ')." },
+            { id: "c1_m11", ch: 1, type: "MCQ", q: "11. Quan điểm ______ cho rằng người tiêu dùng ưa thích những sản phẩm có chất lượng, tính năng và hình thức tốt nhất và vì vậy doanh nghiệp cần tập trung nỗ lực không ngừng để cải tiến sản phẩm.", opts: ["a. Sản xuất", "b. Sản phẩm", "c. Dịch vụ", "d. Marketing", "e. Bán hàng"], ans: 1, exp: "Định nghĩa chính xác của Quan điểm trọng sản phẩm (Product Concept)." },
+            { id: "c1_m12", ch: 1, type: "MCQ", q: "12. Quan điểm bán hàng được vận dụng mạnh mẽ với:", opts: ["a. Hàng hoá được sử dụng thường ngày", "b. Hàng hoá được mua có chọn lựa", "c. Hàng hoá mua theo nhu cầu đặc biệt", "d. Hàng hoá mua theo nhu cầu thụ động."], ans: 3, exp: "Quan điểm bán hàng thường áp dụng mạnh với hàng hóa thụ động (bảo hiểm, từ điển...) mà người mua ít nghĩ tới việc mua." },
+            { id: "c1_m13", ch: 1, type: "MCQ", q: "13. Theo quan điểm Marketing đạo đức xã hội, người làm Marketing cần phải cân đối những khía cạnh nào khi xây dựng chính sách Marketing?", opts: ["a. Mục đích của doanh nghiệp", "b. Sự thoả mãn của người tiêu dùng", "c. Phúc lợi xã hội", "d. (b) và (c)", "e. Tất cả những điều nêu trên."], ans: 4, exp: "Marketing đạo đức xã hội cân bằng 3 yếu tố: Lợi nhuận doanh nghiệp, sự thỏa mãn khách hàng và phúc lợi xã hội." },
+            { id: "c1_m14", ch: 1, type: "MCQ", q: "14. Triết lý nào về quản trị Marketing cho rằng các công ty cần phải sản xuất cái mà người tiêu dùng mong muốn và như vậy sẽ thoả mãn được người tiêu dùng và thu được lợi nhuận?", opts: ["a. Quan điểm sản xuất", "b. Quan điểm sản phẩm", "c. Quan điểm bán hàng", "d. Quan điểm Marketing"], ans: 3, exp: "Đây là cốt lõi của Quan điểm Marketing hiện đại." },
+            { id: "c1_m15", ch: 1, type: "MCQ", q: "15. Quản trị Marketing bao gồm các công việc: (1) Phân tích các cơ hội thị trường, (2) Thiết lập chiến lược Marketing, (3) Phân đoạn thị trường và lựa chọn thị trường mục tiêu, (4) Hoạch định chương trình Marketing, (5) Tổ chức thực hiện và kiểm tra các hoạt động Marketing. Trình tự đúng trong quá trình này là:", opts: ["a. (1) (2) (3) (4) (5)", "b. (1) (3) (4) (2) (5)", "c. (3) (1) (2) (4) (5)", "d. (1) (3) (2) (4) (5)", "e. Không câu nào đúng"], ans: 3, exp: "Trình tự chuẩn: (1) Phân tích cơ hội -> (3) Phân đoạn & chọn mục tiêu -> (2) Thiết lập chiến lược -> (4) Hoạch định chương trình (4P) -> (5) Thực hiện & kiểm tra." },
+            { id: "c1_tf1", ch: 1, type: "TF", q: "II.1. Marketing cũng chính là bán hàng và quảng cáo?", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Bán hàng và quảng cáo chỉ là một phần nổi của tảng băng chìm trong hoạt động Marketing." },
+            { id: "c1_tf2", ch: 1, type: "TF", q: "II.2. Các tổ chức phi lợi nhuận không cần thiết phải làm Marketing", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Các tổ chức phi lợi nhuận (bệnh viện, trường học, quỹ từ thiện...) rất cần Marketing để thu hút tài trợ và công chúng." },
+            { id: "c1_tf3", ch: 1, type: "TF", q: "II.3. Mong muốn của con người là trạng thái khi anh ta cảm thấy thiếu thốn một cái gì đó.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Cảm giác thiếu thốn một cái gì đó là Nhu cầu tự nhiên (Needs), còn Mong muốn (Wants) là dạng biểu hiện cụ thể của nhu cầu qua văn hóa và tính cách." },
+            { id: "c1_tf4", ch: 1, type: "TF", q: "II.4. Những thứ không thể 'sờ mó' được như dịch vụ không được coi là sản phẩm như định nghĩa trong sách.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Sản phẩm trong Marketing bao gồm cả vật thể hữu hình, dịch vụ vô hình, ý tưởng, địa điểm, tổ chức..." },
+            { id: "c1_tf5", ch: 1, type: "TF", q: "II.5. Báo An ninh thế giới vừa quyên góp 20 triệu đồng cho quỹ Vì trẻ thơ. Việc quyên góp này được coi như là một cuộc trao đổi.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Trong Marketing xã hội, việc quyên góp mang lại giá trị tinh thần, uy tín và sự ghi nhận từ xã hội (trao đổi phi thương mại)." },
+            { id: "c1_tf6", ch: 1, type: "TF", q: "II.6. Quan điểm sản phẩm là một triết lý thích hợp khi mức cung vượt quá cầu hoặc khi giá thành sản phẩm cao, cần thiết phải nâng cao năng suất để giảm giá thành.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Đó là đặc điểm của Quan điểm Sản xuất, không phải Quan điểm Sản phẩm." },
+            { id: "c1_tf7", ch: 1, type: "TF", q: "II.7. Quan điểm bán hàng chú trọng đến nhu cầu của người bán, quan điểm Marketing chú trọng đến nhu cầu của người mua.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Bán hàng tập trung chuyển hàng hóa thành tiền mặt cho người bán; Marketing tập trung thỏa mãn nhu cầu người mua." },
+            { id: "c1_tf8", ch: 1, type: "TF", q: "II.8. Nhà kinh doanh có thể tạo ra nhu cầu tự nhiên của con người.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Nhu cầu tự nhiên (ăn, mặc, ở, an toàn...) vốn có sẵn trong bản năng con người; nhà kinh doanh chỉ tạo ra hoặc định hướng mong muốn (Wants)." },
+            { id: "c1_tf9", ch: 1, type: "TF", q: "II.9. Mục tiêu chính của người làm Marketing là phát hiện ra mong muốn và nhu cầu có khả năng thanh toán của con người.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Người làm Marketing tìm kiếm các 'Yêu cầu' (mong muốn kèm khả năng thanh toán) để đáp ứng và sinh lời." },
+            { id: "c1_tf10", ch: 1, type: "TF", q: "II.10. Quan điểm nỗ lực tăng cường bán hàng và quan điểm Marketing trong quản trị Marketing đều có cùng đối tượng quan tâm là khách hàng mục tiêu.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Quan điểm bán hàng xuất phát từ nhà máy/sản phẩm hiện có của doanh nghiệp, còn quan điểm Marketing xuất phát từ thị trường/khách hàng mục tiêu." },
+
+            // ================= CHƯƠNG 2 =================
+            { id: "c2_m1", ch: 2, type: "MCQ", q: "1. Bước đầu tiên trong quá trình nghiên cứu Marketing là gì?", opts: ["a. Chuẩn bị phương tiện máy móc để tiến hành xử lý dữ liệu", "b. Xác định vấn đề và mục tiêu cần nghiên cứu.", "c. Lập kế hoạch nghiên cứu (hoặc thiết kế dự án nghiên cứu)", "d. Thu thập dữ liệu"], ans: 1, exp: "Bước 1 luôn là xác định rõ vấn đề và mục tiêu nghiên cứu." },
+            { id: "c2_m2", ch: 2, type: "MCQ", q: "2. Sau khi thu thập dữ liệu xong, bước tiếp theo trong quá trình nghiên cứu Marketing sẽ là:", opts: ["a. Báo cáo kết quả thu được.", "b. Phân tích thông tin", "c. Tìm ra giải pháp cho vấn đề cần nghiên cứu.", "d. Chuyển dữ liệu cho nhà quản trị Marketing để họ xem xét."], ans: 1, exp: "Quy trình 4 bước: (1) Xác định vấn đề & mục tiêu -> (2) Lập kế hoạch nghiên cứu -> (3) Thu thập dữ liệu -> (4) Phân tích thông tin & báo cáo." },
+            { id: "c2_m3", ch: 2, type: "MCQ", q: "3. Dữ liệu thứ cấp là dữ liệu:", opts: ["a. Có tầm quan trọng thứ nhì", "b. Đã có sẵn từ trước đây", "c. Được thu thập sau dữ liệu sơ cấp", "d. (b) và (c)", "e. Không câu nào đúng."], ans: 1, exp: "Dữ liệu thứ cấp là những thông tin đã có sẵn ở đâu đó, đã được thu thập cho một mục đích khác trước đây." },
+            { id: "c2_m4", ch: 2, type: "MCQ", q: "4. Câu nào trong các câu sau đây đúng nhất khi nói về nghiên cứu Marketing:", opts: ["a. Nghiên cứu Marketing luôn tốn kém vì chi phí tiến hành phỏng vấn rất cao.", "b. Các doanh nghiệp cần có một bộ phận nghiên cứu Marketing cho riêng mình.", "c. Nghiên cứu Marketing có phạm vi rộng lớn hơn so với nghiên cứu khách hàng.", "d. Nhà quản trị Marketing coi nghiên cứu Marketing là định hướng cho mọi quyết định."], ans: 2, exp: "Nghiên cứu Marketing bao gồm nghiên cứu khách hàng, đối thủ, môi trường, sản phẩm, giá, phân phối, xúc tiến... nên rộng hơn nghiên cứu khách hàng." },
+            { id: "c2_m5", ch: 2, type: "MCQ", q: "5. Có thể thu thập dữ liệu thứ cấp từ các nguồn:", opts: ["a. Bên trong doanh nghiệp", "b. Bên ngoài doanh nghiệp", "c. Cả bên trong và bên ngoài doanh nghiệp", "d. Thăm dò khảo sát"], ans: 2, exp: "Dữ liệu thứ cấp có cả từ nguồn nội bộ (báo cáo kế toán, bán hàng) và nguồn bên ngoài (niên giám thống kê, báo chí, internet)." },
+            { id: "c2_m6", ch: 2, type: "MCQ", q: "6. Nghiên cứu Marketing nhằm mục đích:", opts: ["a. Mang lại những thông tin về môi trường Marketing và chính sách Marketing của doanh nghiệp.", "b. Thâm nhập vào một thị trường nào đó", "c. Để tổ chức kênh phân phối cho tốt hơn", "d. Để bán được nhiều sản phẩm với giá cao hơn.", "e. Để làm phong phú thêm kho thông tin của doanh nghiệp"], ans: 0, exp: "Mục đích cốt lõi của nghiên cứu Marketing là cung cấp thông tin chính xác, kịp thời phục vụ ra quyết định về môi trường và chính sách Marketing." },
+            { id: "c2_m7", ch: 2, type: "MCQ", q: "7. Dữ liệu sơ cấp có thể thu thập được bằng cách nào trong các cách dưới đây?", opts: ["a. Quan sát", "b. Thực nghiệm", "c. Điều tra phỏng vấn.", "d. (b) và (c)", "e. Tất cả các cách nêu trên."], ans: 4, exp: "Có 3 phương pháp thu thập dữ liệu sơ cấp cơ bản: Quan sát, Thực nghiệm và Điều tra phỏng vấn." },
+            { id: "c2_m8", ch: 2, type: "MCQ", q: "8. Câu hỏi đóng là câu hỏi:", opts: ["a. Chỉ có một phương án trả lời duy nhất", "b. Kết thúc bằng dấu chấm câu.", "c. Các phương án trả lời đã được liệt kê ra từ trước.", "d. Không đưa ra hết các phương án trả lời."], ans: 2, exp: "Câu hỏi đóng đã liệt kê sẵn tất cả các phương án trả lời có thể có để người được hỏi lựa chọn." },
+            { id: "c2_m9", ch: 2, type: "MCQ", q: "9. Trong các câu sau đây, câu nào không phải là ưu điểm của dữ liệu sơ cấp so với dữ liệu thứ cấp:", opts: ["a. Tính cập nhật cao hơn", "b. Chi phí tìm kiếm thấp hơn", "c. Độ tin cậy cao hơn", "d. Khi đã thu thập xong thì việc xử lý dữ liệu sẽ nhanh hơn."], ans: 1, exp: "Thu thập dữ liệu sơ cấp thường tốn kém chi phí và thời gian hơn nhiều so với dữ liệu thứ cấp." },
+            { id: "c2_m10", ch: 2, type: "MCQ", q: "10. Trong các cách điều tra phỏng vấn sau đây, cách nào cho độ tin cậy cao nhất và thông tin thu được nhiều nhất?", opts: ["a. Phỏng vấn qua điện thoại", "b. Phỏng vấn bằng thư tín.", "c. Phỏng vấn trực tiếp cá nhân", "d. Phỏng vấn nhóm.", "e. Không có cách nào đảm bảo cả hai yêu cầu trên"], ans: 2, exp: "Phỏng vấn trực tiếp cá nhân linh hoạt nhất, giải thích được câu hỏi khó và thu thập được nhiều thông tin sâu, tin cậy cao." },
+            { id: "c2_m11", ch: 2, type: "MCQ", q: "11. Câu nào sau đây là đúng khi so sánh phỏng vấn qua điện thoại và phỏng vấn qua bưu điện (thư tín)?", opts: ["a. Thông tin phản hồi nhanh hơn.", "b. Số lượng thông tin thu được nhiều hơn đáng kể.", "c. Chi phí phỏng vấn cao hơn.", "d. Có thể đeo bám dễ dàng hơn."], ans: 0, exp: "Phỏng vấn qua điện thoại là phương pháp thu thập thông tin nhanh nhất." },
+            { id: "c2_m12", ch: 2, type: "MCQ", q: "12. Các thông tin Marketing bên ngoài được cung cấp cho hệ thống thông tin của doanh nghiệp, ngoại trừ:", opts: ["a. Thông tin tình báo cạnh tranh.", "b. Thông tin từ các báo cáo lượng hàng tồn kho của các đại lý phân phối.", "c. Thông tin từ các tổ chức dịch vụ cung cấp thông tin.", "d. Thông tin từ lực lượng công chúng đông đảo.", "e. Thông tin từ các cơ quan nhà nước."], ans: 1, exp: "Báo cáo hàng tồn kho/bán hàng thuộc hệ thống báo cáo nội bộ." },
+            { id: "c2_m13", ch: 2, type: "MCQ", q: "13. Câu hỏi mà các phương án trả lời chưa được đưa ra sẵn trong bảng câu hỏi thì câu hỏi đó thuộc loại câu hỏi?", opts: ["a. Câu hỏi đóng", "b. Câu hỏi mở", "c. Có thể là câu hỏi đóng, có thể là câu hỏi mở.", "d. Câu hỏi cấu trúc."], ans: 1, exp: "Câu hỏi mở cho phép người trả lời tự do diễn đạt bằng ngôn từ của chính họ." },
+            { id: "c2_m14", ch: 2, type: "MCQ", q: "14. Thứ tự đúng của các bước nhỏ trong bước 1 của quá trình nghiên cứu Marketing là gì?", opts: ["a. Vấn đề quản trị, mục tiêu nghiên cứu, vấn đề nghiên cứu.", "b. Vấn đề nghiên cứu, mục tiêu nghiên cứu, vấn đề quản trị.", "c. Mục tiêu nghiên cứu, vấn đề nghiên cứu, vấn đề quản trị.", "d. Vấn đề quản trị, vấn đề nghiên cứu, mục tiêu nghiên cứu.", "e. Không có đáp án đúng."], ans: 3, exp: "Từ vấn đề quản trị gặp phải -> xác định vấn đề nghiên cứu Marketing -> đề ra mục tiêu nghiên cứu cụ thể." },
+            { id: "c2_m15", ch: 2, type: "MCQ", q: "15. Một cuộc nghiên cứu Marketing gần đây của doanh nghiệp X đã xác định được rằng nếu giá bán của sản phẩm tăng 15% thì doanh thu sẽ tăng 25%; cuộc nghiên cứu đó đã dùng phương pháp nghiên cứu nào trong các phương pháp nghiên cứu sau đây?", opts: ["a. Quan sát", "b. Thực nghiệm", "c. Phỏng vấn trực tiếp cá nhân", "d. Thăm dò"], ans: 1, exp: "Nghiên cứu thực nghiệm dùng để kiểm tra mối quan hệ nhân - quả (thay đổi biến giá để đo lường tác động tới biến doanh thu)." },
+            { id: "c2_tf1", ch: 2, type: "TF", q: "II.1. Nghiên cứu Marketing cũng chính là nghiên cứu thị trường", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Nghiên cứu thị trường chỉ là một bộ phận của nghiên cứu Marketing." },
+            { id: "c2_tf2", ch: 2, type: "TF", q: "II.2. Dữ liệu thứ cấp có độ tin cậy rất cao nên các nhà quản trị Marketing hoàn toàn có thể yên tâm khi đưa ra các quyết định Marketing dựa trên kết quả phân tích các dữ liệu này.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Dữ liệu thứ cấp có thể đã lỗi thời, không phù hợp mục tiêu hoặc thiếu chính xác nên cần kiểm chứng." },
+            { id: "c2_tf3", ch: 2, type: "TF", q: "II.3. Công cụ duy nhất để nghiên cứu Marketing là bảng câu hỏi", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Ngoài bảng câu hỏi còn có các thiết bị cơ học/điện tử (máy quét mã vạch, máy đo nhịp tim, camera theo dõi ánh mắt...)." },
+            { id: "c2_tf4", ch: 2, type: "TF", q: "II.4. Thực nghiệm là phương pháp thích hợp nhất để kiểm nghiệm giả thuyết về mối quan hệ nhân quả.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Thực nghiệm là phương pháp chuẩn xác nhất cho nghiên cứu nhân quả." },
+            { id: "c2_tf5", ch: 2, type: "TF", q: "II.5. Chỉ có một cách duy nhất để thu thập dữ liệu sơ cấp là phương pháp phỏng vấn trực tiếp cá nhân.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Còn có quan sát, thực nghiệm, phỏng vấn điện thoại, thư tín, trực tuyến..." },
+            { id: "c2_tf6", ch: 2, type: "TF", q: "II.6. Việc chọn mẫu ảnh hưởng không nhiều lắm đến kết quả nghiên cứu.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Chọn mẫu sai lệch sẽ làm toàn bộ kết quả suy rộng ra tổng thể bị sai nghiêm trọng." },
+            { id: "c2_tf7", ch: 2, type: "TF", q: "II.7. Một báo cáo khoa học của một nhà nghiên cứu đã được công bố trước đây vẫn được xem là dữ liệu thứ cấp mặc dù kết quả nghiên cứu này chỉ mang tính chất định tính chứ không phải là định lượng.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Mọi dữ liệu đã có sẵn từ trước (dù định tính hay định lượng) đều là dữ liệu thứ cấp." },
+            { id: "c2_tf8", ch: 2, type: "TF", q: "II.8. Sai số do chọn mẫu luôn xảy ra bất kể mẫu đó được lập như thế nào.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Vì mẫu chỉ là một phần của tổng thể nên luôn tồn tại một biên độ sai số chọn mẫu nhất định." },
+            { id: "c2_tf9", ch: 2, type: "TF", q: "II.9. Cách diễn đạt câu hỏi có ảnh hưởng nhiều đến độ chính xác và số lượng thông tin thu thập được.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Câu hỏi tối nghĩa hoặc mang tính dẫn dắt sẽ làm sai lệch câu trả lời." },
+            { id: "c2_tf10", ch: 2, type: "TF", q: "II.10. Một vấn đề nghiên cứu được coi là đúng đắn phù hợp nếu như nó được xác định hoàn toàn theo chủ ý của người nghiên cứu.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Phải được thống nhất chặt chẽ giữa nhà quản trị Marketing và người nghiên cứu dựa trên thực tiễn doanh nghiệp." },
+
+            // ================= CHƯƠNG 3 =================
+            { id: "c3_m1", ch: 3, type: "MCQ", q: "1. Trong các yếu tố sau đây, yếu tố nào không thuộc về môi trường Marketing vi mô của doanh nghiệp?", opts: ["a. Các trung gian Marketing", "b. Khách hàng", "c. Tỷ lệ lạm phát hàng năm.", "d. Đối thủ cạnh tranh."], ans: 2, exp: "Tỷ lệ lạm phát thuộc môi trường Kinh tế (môi trường vĩ mô)." },
+            { id: "c3_m2", ch: 3, type: "MCQ", q: "2. Môi trường Marketing vĩ mô được thể hiện bởi những yếu tố sau đây, ngoại trừ:", opts: ["a. Dân số", "b. Thu nhập của dân cư.", "c. Lợi thế cạnh tranh.", "d. Các chỉ số về khả năng tiêu dùng."], ans: 2, exp: "Lợi thế cạnh tranh thuộc nội tại doanh nghiệp và môi trường cạnh tranh vi mô." },
+            { id: "c3_m3", ch: 3, type: "MCQ", q: "3. Trong các đối tượng sau đây, đối tượng nào là ví dụ về trung gian Marketing?", opts: ["a. Đối thủ cạnh tranh.", "b. Công chúng.", "c. Những người cung ứng.", "d. Công ty vận tải, ô tô."], ans: 3, exp: "Công ty vận tải, kho bãi là tổ chức lưu thông hàng hóa – một nhóm trung gian Marketing." },
+            { id: "c3_m4", ch: 3, type: "MCQ", q: "4. Tín ngưỡng và các giá trị ______ rất bền vững và ít thay đổi nhất.", opts: ["a. Nhân khẩu", "b. Sơ cấp", "c. Nhánh văn hoá", "d. Nền văn hoá"], ans: 1, exp: "Các giá trị văn hóa sơ cấp (cốt lõi) được truyền từ thế hệ này sang thế hệ khác nên rất bền vững." },
+            { id: "c3_m5", ch: 3, type: "MCQ", q: "5. Các nhóm bảo vệ quyền lợi của dân chúng không bênh vực cho:", opts: ["a. Chủ nghĩa tiêu dùng.", "b. Chủ trương bảo vệ môi trường của chính phủ.", "c. Sự mở rộng quyền hạn của các dân tộc thiểu số", "d. Một doanh nghiệp trên thị trường tự do."], ans: 3, exp: "Công chúng bảo vệ lợi ích cộng đồng (người tiêu dùng, môi trường, nhóm thiểu số), không bênh vực lợi ích riêng của một doanh nghiệp." },
+            { id: "c3_m6", ch: 3, type: "MCQ", q: "6. Văn hoá là một yếu tố quan trọng trong Marketing hiện đại vì:", opts: ["a. Không sản phẩm nào không chứa đựng những yếu tố văn hoá.", "b. Hành vi tiêu dùng của khách hàng ngày càng giống nhau.", "c. Nhiệm vụ của người làm Marketing là điều chỉnh hoạt động marketing đúng với yêu cầu của văn hoá.", "d. Trên thế giới cùng với quá trình toàn cầu hoá thì văn hoá giữa các nước ngày càng có nhiều điểm tương đồng."], ans: 2, exp: "Doanh nghiệp không thể tự ý thay đổi văn hóa mà phải thích ứng hoạt động Marketing phù hợp với văn hóa." },
+            { id: "c3_m7", ch: 3, type: "MCQ", q: "7. Môi trường Marketing của một doanh nghiệp có thể được định nghĩa là:", opts: ["a. Một tập hợp của những nhân tố có thể kiểm soát được.", "b. Một tập hợp của những nhân tố không thể kiểm soát được.", "c. Một tập hợp của những nhân tố bên ngoài doanh nghiệp đó.", "d. Một tập hợp của những nhân tố có thể kiểm soát được và không thể kiểm soát được."], ans: 3, exp: "Môi trường Marketing bao gồm các tác nhân và lực lượng bên trong (kiểm soát được) lẫn bên ngoài doanh nghiệp (không kiểm soát được)." },
+            { id: "c3_m8", ch: 3, type: "MCQ", q: "8. Những nhóm người được xem là công chúng tích cực của 1 doanh nghiệp thường có đặc trưng:", opts: ["a. Doanh nghiệp đang tìm sự quan tâm của họ.", "b. Doanh nghiệp đang thu hút sự chú ý của họ.", "c. Họ quan tâm tới doanh nghiệp với thái độ thiện chí.", "d. Họ quan tâm tới doanh nghiệp vì họ có nhu cầu đối với sản phẩm của doanh nghiệp."], ans: 2, exp: "Công chúng tích cực là nhóm quan tâm đến doanh nghiệp với thái độ thiện chí (như các nhà tài trợ, người ủng hộ)." },
+            { id: "c3_m9", ch: 3, type: "MCQ", q: "9. Khi phân tích môi trường bên trong doanh nghiệp, nhà phân tích sẽ thấy được:", opts: ["a. Cơ hội và nguy cơ đối với doanh nghiệp.", "b. Điểm mạnh và điểm yếu của doanh nghiệp", "c. Cơ hội và điểm yếu của doanh nghiệp.", "d. Điểm mạnh và nguy cơ của doanh nghiệp", "e. Tất cả điểm mạnh, điểm yếu, cơ hội, nguy cơ."], ans: 1, exp: "Phân tích nội bộ giúp nhận diện Điểm mạnh (Strengths) và Điểm yếu (Weaknesses); còn Cơ hội & Nguy cơ đến từ môi trường bên ngoài." },
+            { id: "c3_m10", ch: 3, type: "MCQ", q: "10. Trong các yếu tố sau, yếu tố nào không thuộc phạm vi của môi trường nhân khẩu học:", opts: ["a. Quy mô và tốc độ tăng dân số.", "b. Cơ cấu tuổi tác trong dân cư.", "c. Cơ cấu của ngành kinh tế.", "d. Thay đổi quy mô hộ gia đình."], ans: 2, exp: "Cơ cấu ngành kinh tế thuộc môi trường Kinh tế." },
+            { id: "c3_m11", ch: 3, type: "MCQ", q: "11. Khi Marketing sản phẩm trên thị trường, yếu tố địa lý và yếu tố khí hậu ảnh hưởng quan trọng nhất dưới góc độ:", opts: ["a. Thu nhập của dân cư không đều.", "b. Đòi hỏi sự thích ứng của sản phẩm", "c. Nhu cầu của dân cư khác nhau.", "d. Không tác động nhiều đến hoạt động Marketing."], ans: 1, exp: "Khí hậu và địa lý vùng miền đòi hỏi sản phẩm phải được thiết kế, điều chỉnh thích ứng (quần áo, thực phẩm, bao bì...)." },
+            { id: "c3_m12", ch: 3, type: "MCQ", q: "12. Đối thủ cạnh tranh của dầu gội đầu Clear là tất cả các sản phẩm dầu gội đầu khác trên thị trường. Việc xem xét đối thủ cạnh tranh như trên đây là thuộc cấp độ:", opts: ["a. Cạnh tranh mong muốn.", "b. Cạnh tranh giữa các loại sản phẩm.", "c. Cạnh tranh trong cùng loại sản phẩm.", "d. Cạnh tranh giữa các nhãn hiệu."], ans: 2, exp: "Tất cả sản phẩm cùng là 'dầu gội đầu' thuộc cấp độ cạnh tranh trong cùng loại sản phẩm (cạnh tranh ngành)." },
+            { id: "c3_m13", ch: 3, type: "MCQ", q: "13. Các tổ chức mua hàng hoá và dịch vụ cho quá trình sản xuất để kiếm lợi nhuận và thực hiện các mục tiêu đề ra được gọi là thị trường:", opts: ["a. Mua đi bán lại.", "b. Quốc tế.", "c. Công nghiệp.", "d. Tiêu dùng.", "e. Chính quyền."], ans: 2, exp: "Định nghĩa thị trường các yếu tố sản xuất (thị trường công nghiệp / B2B)." },
+            { id: "c3_tf1", ch: 3, type: "TF", q: "II.1. Những yếu tố thuộc môi trường kinh tế thường có ít giá trị cho việc dự báo tiềm năng của một đoạn thị trường cụ thể.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Yếu tố kinh tế (thu nhập, sức mua, lạm phát) quyết định trực tiếp đến sức mua và tiềm năng thị trường." },
+            { id: "c3_tf2", ch: 3, type: "TF", q: "II.2. Công ty nghiên cứu thị trường là một ví dụ cụ thể về trung gian marketing.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Công ty nghiên cứu thị trường thuộc nhóm tổ chức cung cấp dịch vụ Marketing (một loại trung gian Marketing)." },
+            { id: "c3_tf3", ch: 3, type: "TF", q: "II.3. Nói chung thì các yếu tố thuộc môi trường vĩ mô của doanh nghiệp được coi là yếu tố mà doanh nghiệp không kiểm soát được.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Doanh nghiệp chỉ có thể theo dõi và thích ứng với môi trường vĩ mô." },
+            { id: "c3_tf4", ch: 3, type: "TF", q: "II.4. Môi trường công nghệ là một bộ phận trong môi trường Marketing vi mô của doanh nghiệp", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Môi trường công nghệ thuộc môi trường Marketing vĩ mô." },
+            { id: "c3_tf5", ch: 3, type: "TF", q: "II.5. Các yếu tố thuộc môi trường Marketing luôn chỉ tạo ra các mối đe doạ cho doanh nghiệp.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Môi trường Marketing tạo ra cả Cơ hội (Opportunities) lẫn Đe dọa (Threats)." },
+            { id: "c3_tf6", ch: 3, type: "TF", q: "II.6. Các nhánh văn hoá không được coi là thị trường mục tiêu vì chúng có nhu cầu đặc thù.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Chính vì có nhu cầu đặc thù nên các nhánh văn hóa thường được chọn làm các phân đoạn thị trường mục tiêu hấp dẫn." },
+            { id: "c3_tf7", ch: 3, type: "TF", q: "II.7. Các giá trị văn hoá thứ phát thường rất bền vững và ít thay đổi nhất.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Giá trị văn hóa sơ cấp mới bền vững nhất; giá trị thứ phát dễ biến đổi hơn theo thời đại." },
+            { id: "c3_tf8", ch: 3, type: "TF", q: "II.8. Trong các cấp độ cạnh tranh, cạnh tranh trong cùng loại sản phẩm là gay gắt nhất.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Cạnh tranh giữa các nhãn hiệu (cùng phân khúc, cùng mức giá, cùng đối tượng) mới là gay gắt nhất." },
+            { id: "c3_tf9", ch: 3, type: "TF", q: "II.9. Khách hàng cũng được xem như là một bộ phận trong môi trường Marketing của doanh nghiệp.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Khách hàng là nhân tố quan trọng nhất trong môi trường vi mô." },
+            { id: "c3_tf10", ch: 3, type: "TF", q: "II.10. Đã là khách hàng của doanh nghiệp thì nhu cầu và các yếu tố để tác động lên nhu cầu là khác nhau bất kể thuộc loại khách hàng nào.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Các khách hàng trong cùng một phân đoạn thị trường sẽ có những đặc điểm nhu cầu tương đồng nhau." },
+
+            // ================= CHƯƠNG 4 =================
+            { id: "c4_m1", ch: 4, type: "MCQ", q: "1. Trong các yếu tố sau đây, yếu tố nào không phải là tác nhân môi trường có thể ảnh hưởng đến hành vi mua của người tiêu dùng?", opts: ["a. Kinh tế", "b. Văn hoá", "c. Chính trị", "d. Khuyến mại", "e. Không câu nào đúng."], ans: 3, exp: "Khuyến mại là tác nhân kích thích Marketing (4P), không phải tác nhân môi trường vĩ mô." },
+            { id: "c4_m2", ch: 4, type: "MCQ", q: "2. Gia đình, bạn bè, hàng xóm, đồng nghiệp... là ví dụ về các nhóm:", opts: ["a. Thứ cấp", "b. Sơ cấp", "c. Tham khảo trực tiếp", "d. (b) và (c)", "e. (b) và (a)"], ans: 3, exp: "Gia đình, bạn bè là nhóm tham khảo trực tiếp có tính chất sơ cấp (tương tác thường xuyên, thân mật)." },
+            { id: "c4_m3", ch: 4, type: "MCQ", q: "3. Một khách hàng đã có ý định mua chiếc xe máy A nhưng lại nhận được thông tin từ một người bạn của mình là dịch vụ bảo dưỡng của hãng này không được tốt lắm. Thông tin trên là:", opts: ["a. Một loại nhiễu trong thông điệp", "b. Một yếu tố cản trở quyết định mua hàng.", "c. Một yếu tố cân nhắc trước khi sử dụng", "d. Thông tin thứ cấp."], ans: 1, exp: "Ý kiến của người khác (thái độ của người khác) là một trong hai yếu tố cản trở giữa Ý định mua và Quyết định mua." },
+            { id: "c4_m4", ch: 4, type: "MCQ", q: "4. Khi một cá nhân cố gắng điều chỉnh các thông tin thu nhận được theo ý nghĩ của anh ta thì quá trình nhận thức đó là:", opts: ["a. Bảo lưu có chọn lọc", "b. Tri giác có chọn lọc", "c. Bóp méo có chọn lọc.", "d. Lĩnh hội có chọn lọc."], ans: 2, exp: "Bóp méo có chọn lọc (Selective Distortion) là khuynh hướng diễn giải thông tin theo hướng củng cố định kiến sẵn có." },
+            { id: "c4_m5", ch: 4, type: "MCQ", q: "5. Khái niệm 'động cơ' được hiểu là:", opts: ["a. Hành vi mang tính định hướng.", "b. Nhu cầu có khả năng thanh toán.", "c. Nhu cầu đã trở nên bức thiết buộc con người phải hành động để thoả mãn nhu cầu đó.", "d. Tác nhân kích thích của môi trường."], ans: 2, exp: "Định nghĩa chuẩn của Động cơ (Motive) theo tâm lý học hành vi tiêu dùng." },
+            { id: "c4_m6", ch: 4, type: "MCQ", q: "6. Một khách hàng có thể không hài lòng với sản phẩm mà họ đã mua và sử dụng; trạng thái cao nhất của sự không hài lòng được biểu hiện bằng thái độ nào sau đây?", opts: ["a. Tìm kiếm sản phẩm khác thay thế cho sản phẩm vừa mua trong lần mua kế tiếp.", "b. Không mua lại tất cả các sản phẩm khác của doanh nghiệp đó.", "c. Tẩy chay và truyền tin không tốt về sản phẩm đó.", "d. Phàn nàn với Ban lãnh đạo doanh nghiệp", "e. Viết thư hoặc gọi điện theo đường dây nóng cho doanh nghiệp."], ans: 2, exp: "Mức độ tiêu cực nhất đối với doanh nghiệp là khách hàng tẩy chay và truyền miệng xấu cho người khác." },
+            { id: "c4_m7", ch: 4, type: "MCQ", q: "7. Theo lý thuyết của Maslow, nhu cầu của con người được sắp xếp theo thứ bậc nào?", opts: ["a. Sinh lý, an toàn, được tôn trọng, cá nhân, tự hoàn thiện.", "b. An toàn, sinh lý, tự hoàn thiện, được tôn trọng, cá nhân.", "c. Sinh lý, an toàn, xã hội, được tôn trọng, tự hoàn thiện.", "d. Không câu nào đúng."], ans: 2, exp: "Tháp nhu cầu Maslow từ thấp lên cao: Sinh lý -> An toàn -> Xã hội -> Được tôn trọng -> Tự hoàn thiện." },
+            { id: "c4_m8", ch: 4, type: "MCQ", q: "8. Một người mà các quyết định của anh ta tác động đến quyết định cuối cùng của người khác được gọi là:", opts: ["a. Người quyết định", "b. Người ảnh hưởng", "c. Người khởi xướng.", "d. Người mua sắm."], ans: 1, exp: "Người ảnh hưởng (Influencer) là người có quan điểm hoặc lời khuyên tác động đến quyết định mua." },
+            { id: "c4_m9", ch: 4, type: "MCQ", q: "9. Tập hợp các quan điểm theo niềm tin của một khách hàng về một nhãn hiệu sản phẩm nào đó được gọi là:", opts: ["a. Các thuộc tính nổi bật.", "b. Các chức năng hữu ích", "c. Các giá trị tiêu dùng.", "d. Hình ảnh về nhãn hiệu."], ans: 3, exp: "Tập hợp các niềm tin của người tiêu dùng về một thương hiệu tạo nên 'Hình ảnh nhãn hiệu' (Brand Image)." },
+            { id: "c4_m10", ch: 4, type: "MCQ", q: "10. Theo định nghĩa, ______ của một con người được thể hiện qua sự quan tâm, hành động, quan điểm về các nhân tố xung quanh.", opts: ["a. Nhân cách.", "b. Tâm lý.", "c. Quan niệm của bản thân.", "d. Niềm tin.", "e. Lối sống."], ans: 4, exp: "Lối sống (Lifestyle) được đo lường qua AIO: Hoạt động (Activities), Sự quan tâm (Interests) và Quan điểm (Opinions)." },
+            { id: "c4_m11", ch: 4, type: "MCQ", q: "11. Hành vi mua của tổ chức khác với hành vi mua của người tiêu dùng ở chỗ:", opts: ["a. Các tổ chức mua nhiều loại sản phẩm hơn.", "b. Các tổ chức khi mua thì có nhiều người tham gia vào quá trình mua hơn.", "c. Những hợp đồng, bảng báo giá ... thường không nhiều trong hành vi mua của người tiêu dùng.", "d. Người tiêu dùng là người chuyên nghiệp hơn."], ans: 1, exp: "Mua sắm tổ chức có trung tâm mua gồm nhiều người tham gia với vai trò chuyên môn khác nhau." },
+            { id: "c4_m12", ch: 4, type: "MCQ", q: "12. Hai khách hàng có cùng động cơ như nhau nhưng khi vào cùng một cửa hàng thì lại có sự lựa chọn khác nhau về nhãn hiệu sản phẩm, đó là do họ có sự khác nhau về:", opts: ["a. Sự chú ý.", "b. Nhận thức.", "c. Thái độ và niềm tin", "d. Không câu nào đúng.", "e. Tất cả đều đúng."], ans: 1, exp: "Cùng động cơ nhưng hành động khác nhau là do sự khác biệt trong Nhận thức (tri giác) về tình huống và sản phẩm." },
+            { id: "c4_m13", ch: 4, type: "MCQ", q: "13. Trong giai đoạn tìm kiếm thông tin, người tiêu dùng thường nhận được thông tin từ nguồn thông tin ______ nhiều nhất, nhưng nguồn thông tin ______ lại có vai trò quan trọng cho hành động mua.", opts: ["a. Cá nhân/ Đại chúng.", "b. Thương mại/ Đại chúng.", "c. Thương mại/ Cá nhân.", "d. Đại chúng/ Thương mại."], ans: 2, exp: "Nguồn thương mại (quảng cáo) cung cấp lượng thông tin nhiều nhất, nhưng nguồn cá nhân (người thân, bạn bè) có sức thuyết phục quyết định hành động mua." },
+            { id: "c4_m14", ch: 4, type: "MCQ", q: "14. Ảnh hưởng của người vợ và người chồng trong các quyết định mua hàng:", opts: ["a. Phụ thuộc vào việc người nào có thu nhập cao hơn.", "b. Thường là như nhau.", "c. Thường thay đổi tuỳ theo từng sản phẩm.", "d. Thường theo ý người vợ vì họ là người mua hàng.", "e. Thường theo ý người chồng nếu người vợ không đi làm."], ans: 2, exp: "Vai trò quyết định của vợ và chồng thay đổi tùy thuộc vào từng loại sản phẩm và từng giai đoạn mua." },
+            { id: "c4_m15", ch: 4, type: "MCQ", q: "15. Trong các câu sau đây, câu nào là không đúng khi so sánh sự khác nhau giữa việc mua hàng của doanh nghiệp và việc mua hàng của người tiêu dùng cuối cùng?", opts: ["a. Số lượng người mua ít hơn.", "b. Quan hệ lâu dài và gắn bó giữa khách hàng và nhà cung cấp.", "c. Vấn đề thương lượng ít quan trọng hơn.", "d. Mang tính rủi ro phức tạp hơn."], ans: 2, exp: "Trong mua hàng doanh nghiệp (B2B), vấn đề đàm phán, thương lượng giá cả và điều khoản cực kỳ quan trọng." },
+            { id: "c4_tf1", ch: 4, type: "TF", q: "II.1. Hành vi mua của người tiêu dùng là hành động 'trao tiền - nhận hàng'.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Hành vi mua là cả một quá trình trước, trong và sau khi mua hàng." },
+            { id: "c4_tf2", ch: 4, type: "TF", q: "II.2. Nếu người bán phóng đại các tính năng của sản phẩm thì người tiêu dùng sẽ kỳ vọng nhiều vào sản phẩm, và khi sử dụng sản phẩm này thì mức độ thoả mãn của họ sẽ tăng lên.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Phóng đại làm kỳ vọng quá cao; khi thực tế không đạt được kỳ vọng đó, khách hàng sẽ thất vọng nặng nề." },
+            { id: "c4_tf3", ch: 4, type: "TF", q: "II.3. Một trong những khác biệt giữa người mua là các doanh nghiệp và người mua là những người tiêu dùng là các doanh nghiệp khi mua sắm thường dựa vào lý trí nhiều hơn.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Doanh nghiệp mua dựa trên tính toán kỹ thuật, chi phí và hiệu quả kinh tế." },
+            { id: "c4_tf4", ch: 4, type: "TF", q: "II.4. Người tiêu dùng không nhất thiết phải trải qua đầy đủ cả 5 bước trong quá trình mua hàng.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Với các sản phẩm mua theo thói quen thường ngày, người tiêu dùng thường bỏ qua bước tìm kiếm thông tin và đánh giá phương án." },
+            { id: "c4_tf5", ch: 4, type: "TF", q: "II.5. Người sử dụng sản phẩm cũng chính là người khởi xướng nhu cầu về sản phẩm đó.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Ví dụ: người mẹ khởi xướng mua sữa hoặc đồ chơi cho con nhỏ sử dụng." },
+            { id: "c4_tf6", ch: 4, type: "TF", q: "II.6. Quá trình mua hàng của người tiêu dùng được kết thúc bằng hành động mua hàng của họ.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Sau hành động mua còn bước thứ 5 là 'Hành vi sau khi mua'." },
+            { id: "c4_tf7", ch: 4, type: "TF", q: "II.7. Nghề nghiệp của một người có ảnh hưởng đến tính chất của sản phẩm mà người đó lựa chọn.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Nghề nghiệp thuộc nhóm yếu tố cá nhân ảnh hưởng trực tiếp đến nhu cầu trang phục, công cụ làm việc..." },
+            { id: "c4_tf8", ch: 4, type: "TF", q: "II.8. Các yếu tố tâm lý ảnh hưởng sâu rộng nhất đến tính chất của sản phẩm mà người đó lựa chọn.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Yếu tố Văn hóa mới là yếu tố có ảnh hưởng sâu rộng nhất đến hành vi người tiêu dùng." },
+            { id: "c4_tf9", ch: 4, type: "TF", q: "II.9. Freud cho rằng phần lớn mọi người đều không có ý thức về những yếu tố tâm lý tạo nên hành vi của họ.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Lý thuyết động cơ của Sigmund Freud nhấn mạnh các động lực tâm lý tiềm ẩn trong vô thức." },
+            { id: "c4_tf10", ch: 4, type: "TF", q: "II.10. Do khi mua hàng các doanh nghiệp thường dựa vào lý trí nhiều hơn cho nên việc mua hàng của họ hầu như không có rủi ro.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Giá trị hợp đồng B2B rất lớn và phức tạp nên rủi ro tài chính, kỹ thuật rất cao." },
+            { id: "c4_tf11", ch: 4, type: "TF", q: "II.11. Nhóm tham khảo sơ cấp là nhóm mà người tiêu dùng giao tiếp thường xuyên hơn nhóm thứ cấp.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Nhóm sơ cấp (gia đình, bạn thân) có sự giao tiếp thường xuyên và thân mật hơn nhóm thứ cấp (hiệp hội, tổ chức)." },
+
+            // ================= CHƯƠNG 5 =================
+            { id: "c5_m1", ch: 5, type: "MCQ", q: "1. Marketing mục tiêu phải được tiến hành theo 4 bước lớn. Công việc nào được nêu dưới đây không phải là một trong các bước đó.", opts: ["a. Định vị thị trường.", "b. Soạn thảo hệ thống Marketing Mix cho thị trường mục tiêu", "c. Phân đoạn thị trường", "d. Phân chia sản phẩm.", "e. Lựa chọn thị trường mục tiêu."], ans: 3, exp: "STP + 4P gồm: Phân đoạn thị trường -> Chọn thị trường mục tiêu -> Định vị -> Soạn thảo Marketing Mix (không có 'Phân chia sản phẩm')." },
+            { id: "c5_m2", ch: 5, type: "MCQ", q: "2. Ba doanh nghiệp X, Y, Z hoạt động cạnh tranh trong một ngành mà mức tiêu thụ hàng hoá như sau: Doanh nghiệp X: 80.000USD. Doanh nghiệp Y: 75.000USD; Doanh nghiệp Z: 45.000USD. Theo cách tính cơ bản thì thị phần của doanh nghiệp Y sẽ là:", opts: ["a. 40%", "b. 42,5%", "c. 37,5%", "d. 35%", "e. Không câu nào đúng"], ans: 2, exp: "Tổng doanh số toàn ngành = 80.000 + 75.000 + 45.000 = 200.000 USD. Thị phần Y = 75.000 / 200.000 = 37,5%." },
+            { id: "c5_m3", ch: 5, type: "MCQ", q: "3. Sự trung thành của khách hàng là một ví dụ cụ thể về tiêu thức ______ để phân đoạn thị trường:", opts: ["a. Địa lý", "b. Xã hội", "c. Tâm lý", "d. Hành vi"], ans: 3, exp: "Mức độ trung thành, lý do mua hàng, lợi ích tìm kiếm thuộc nhóm tiêu thức Hành vi." },
+            { id: "c5_m4", ch: 5, type: "MCQ", q: "4. Theo khái niệm đoạn thị trường thì 'Đoạn thị trường là một nhóm ______ có phản ứng như nhau đối với một tập hợp những kích thích Marketing'.", opts: ["a. Thị trường", "b. Khách hàng", "c. Doanh nghiệp", "d. Người tiêu dùng", "e. Tất cả đều đúng."], ans: 1, exp: "Đoạn thị trường là một nhóm khách hàng có sự đồng nhất về nhu cầu và phản ứng như nhau trước các kích thích Marketing." },
+            { id: "c5_m5", ch: 5, type: "MCQ", q: "5. Marketing có phân biệt:", opts: ["a. Diễn ra khi một doanh nghiệp quyết định hoạt động trong một số đoạn thị trường và thiết kế chương trình Marketing Mix cho riêng từng đoạn thị trường đó.", "b. Có thể làm tăng doanh số bán ra so với áp dụng Marketing không phân biệt.", "c. Có thể làm tăng chi phí so với Marketing không phân biệt.", "d. (b) và (c)", "e. Tất cả các điều trên."], ans: 4, exp: "Marketing phân biệt phục vụ nhiều phân khúc với các chương trình riêng biệt -> tăng doanh số nhưng cũng làm tăng chi phí." },
+            { id: "c5_m6", ch: 5, type: "MCQ", q: "6. Tất cả những tiêu thức sau đây thuộc nhóm tiêu thức nhân khẩu học dùng để phân đoạn thị trường ngoại trừ:", opts: ["a. Tuổi tác", "b. Thu nhập", "c. Giới tính", "d. Lối sống", "e. Chu kì của cuộc sống gia đình."], ans: 3, exp: "Lối sống thuộc nhóm tiêu thức Tâm lý học (Psychographics)." },
+            { id: "c5_m7", ch: 5, type: "MCQ", q: "7. Marketing tập trung:", opts: ["a. Mang tính rủi ro cao hơn mức độ thông thường.", "b. Đòi hỏi chi phí lớn hơn bình thường", "c. Bao hàm việc theo đuổi một đoạn thị trường trong một thị trường lớn", "d. (a) và (c)", "e. Tất cả các điều trên."], ans: 3, exp: "Marketing tập trung dồn toàn lực vào một (hoặc vài) phân khúc ngách -> tiết kiệm chi phí nhưng rủi ro cao nếu phân khúc đó biến động." },
+            { id: "c5_m8", ch: 5, type: "MCQ", q: "8. Một doanh nghiệp có quy mô nhỏ, năng lực không lớn, kinh doanh một sản phẩm mới trên một thị trường không đồng nhất nên chọn:", opts: ["a. Chiến lược Marketing phân biệt", "b. Chiến lược Marketing không phân biệt", "c. Chiến lược Marketing tập trung", "d. Chiến lược phát triển sản phẩm."], ans: 2, exp: "Doanh nghiệp nhỏ, nguồn lực hạn chế trên thị trường không đồng nhất nên dùng Marketing tập trung." },
+            { id: "c5_m9", ch: 5, type: "MCQ", q: "9. Đâu là ưu điểm của chiến lược Marketing không phân biệt?", opts: ["a. Giúp tiết kiệm chi phí.", "b. Gặp phải cạnh tranh khốc liệt", "c. Đặc biệt phù hợp với những doanh nghiệp bị hạn chế về nguồn lực.", "d. (a) và (c)", "e. Tất cả các điều nêu trên"], ans: 0, exp: "Ưu điểm lớn nhất của Marketing không phân biệt (đại trà) là tính kinh tế nhờ quy mô giúp tiết kiệm chi phí." },
+            { id: "c5_m10", ch: 5, type: "MCQ", q: "10. Điều kiện nào sau đây không phải là tiêu chuẩn xác đáng để đánh giá mức độ hấp dẫn của một đoạn thị trường?", opts: ["a. Mức tăng trưởng phù hợp", "b. Quy mô càng lớn càng tốt", "c. Phù hợp với nguồn lực của doanh nghiệp", "d. Mức độ cạnh tranh thấp."], ans: 1, exp: "Quy mô phải 'phù hợp' với năng lực của doanh nghiệp chứ không phải cứ càng lớn càng tốt (vì đoạn quá lớn thường cạnh tranh khốc liệt)." },
+            { id: "c5_m11", ch: 5, type: "MCQ", q: "11. Nếu trên một thị trường mà mức độ đồng nhất của sản phẩm rất cao thì doanh nghiệp nên áp dụng chiến lược:", opts: ["a. Marketing không phân biệt", "b. Marketing phân biệt", "c. Marketing tập trung.", "d. Bất kì chiến lược nào cũng được."], ans: 0, exp: "Sản phẩm đồng nhất cao (như muối, đường, xăng dầu) phù hợp với Marketing không phân biệt." },
+            { id: "c5_m12", ch: 5, type: "MCQ", q: "12. Vị thế của sản phẩm trên thị trường là mức độ đánh giá của ______ về các thuộc tính quan trọng của nó.", opts: ["a. Khách hàng.", "b. Người sản xuất.", "c. Người bán buôn.", "d. Người bán lẻ"], ans: 0, exp: "Định vị nằm trong tâm trí của Khách hàng." },
+            { id: "c5_m13", ch: 5, type: "MCQ", q: "13. Nếu doanh nghiệp quyết định bỏ qua những khác biệt của các đoạn thị trường và thâm nhập toàn bộ thị trường lớn với một sản phẩm thống nhất thì điều đó có nghĩa là doanh nghiệp thực hiện Marketing:", opts: ["a. Đa dạng hoá sản phẩm", "b. Đại trà.", "c. Mục tiêu", "d. Thống nhất.", "e. Không câu nào đúng."], ans: 1, exp: "Đây là định nghĩa của Marketing đại trà (Mass Marketing / Marketing không phân biệt)." },
+            { id: "c5_m14", ch: 5, type: "MCQ", q: "14. Quá trình trong đó người bán phân biệt các đoạn thị trường, chọn một hay vài đoạn thị trường làm thị trường mục tiêu, đồng thời thiết kế hệ thống Marketing Mix cho thị trường mục tiêu được gọi là:", opts: ["a. Marketing đại trà", "b. Marketing mục tiêu", "c. Marketing đa dạng hoá sản phẩm.", "d. Marketing phân biệt theo người tiêu dùng."], ans: 1, exp: "Định nghĩa chính xác của Marketing mục tiêu (Target Marketing)." },
+            { id: "c5_m15", ch: 5, type: "MCQ", q: "15. Trong thông báo tuyển sinh năm học 2004 của trường Đại Học Thăng Long có câu: 'Trải qua hơn 15 năm từ khi thành lập đến nay, Đại học Thăng Long luôn lấy việc đảm bảo chất lượng đào tạo làm trọng'. Câu nói này có tác dụng:", opts: ["a. Quảng cáo đơn thuần", "b. Nhắc nhở sinh viên và giảng viên cần cố gắng", "c. Định vị hình ảnh của trường trong xã hội.", "d. Không có các tác dụng trên."], ans: 2, exp: "Khẳng định giá trị cốt lõi 'chất lượng đào tạo' nhằm định vị hình ảnh thương hiệu trong tâm trí xã hội." },
+            { id: "c5_tf1", ch: 5, type: "TF", q: "II.1. Phân đoạn thị trường là chia thị trường thành các nhóm người mua mà giữa các nhóm đó đặc điểm nhu cầu giống nhau về một loại sản phẩm nào đó.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Trong nội bộ từng nhóm thì giống nhau, nhưng GIỮA các nhóm khác nhau thì đặc điểm nhu cầu phải khác nhau." },
+            { id: "c5_tf2", ch: 5, type: "TF", q: "II.2. Phân đoạn thị trường cho phép doanh nghiệp xây dựng một chương trình Marketing phù hợp với toàn bộ thị trường tổng thể.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Phân đoạn thị trường giúp xây dựng chương trình Marketing phù hợp với từng nhóm khách hàng cụ thể chứ không phải toàn bộ thị trường tổng thể." },
+            { id: "c5_tf3", ch: 5, type: "TF", q: "II.3. Marketing đại trà nhằm tạo ra các sản phẩm đa dạng để cung cấp cho người mua mà không chú ý đến đoạn thị trường khác.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Marketing đại trà chỉ sản xuất một loại sản phẩm thống nhất cho tất cả mọi người." },
+            { id: "c5_tf4", ch: 5, type: "TF", q: "II.4. Marketing mục tiêu và xác định thị trường mục tiêu là hai khái niệm đồng nghĩa.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Xác định thị trường mục tiêu (Targeting) chỉ là bước thứ 2 trong quy trình Marketing mục tiêu (STP)." },
+            { id: "c5_tf5", ch: 5, type: "TF", q: "II.5. Những người trong một nhóm nhân khẩu học có thể có những đặc điểm tâm lý hết sức khác nhau.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Hai người cùng độ tuổi, thu nhập vẫn có thể có lối sống và tính cách hoàn toàn trái ngược." },
+            { id: "c5_tf6", ch: 5, type: "TF", q: "II.6. Chiến lược Marketing không phân biệt có ưu điểm là nó giúp doanh nghiệp tiết kiệm chi phí.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Sản xuất và truyền thông hàng loạt giúp giảm chi phí đơn vị." },
+            { id: "c5_tf7", ch: 5, type: "TF", q: "II.7. Áp dụng Marketing phân biệt thường dẫn đến tổng doanh số bán ra thấp hơn so với áp dụng Marketing không phân biệt.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Marketing phân biệt đáp ứng sát nhu cầu từng nhóm nên thường tạo ra tổng doanh số cao hơn." },
+            { id: "c5_tf8", ch: 5, type: "TF", q: "II.8. Định vị thị trường có liên quan tới việc sản phẩm được phân phối và trưng bày ở đâu trong cửa hàng.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Định vị thị trường là tạo vị thế trong tâm trí khách hàng, không phải vị trí trưng bày vật lý trên kệ." },
+            { id: "c5_tf9", ch: 5, type: "TF", q: "II.9. Ngày nay, các doanh nghiệp đang có xu hướng chuyển từ hình thức Marketing đại trà và Marketing đa dạng hoá sản phẩm sang Marketing mục tiêu.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Đây là xu hướng tất yếu của Marketing hiện đại." },
+            { id: "c5_tf10", ch: 5, type: "TF", q: "II.10. Việc phân đoạn thị trường được thực hiện bằng cách chia thị trường chỉ theo duy nhất một tiêu thức nào đó.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Doanh nghiệp thường kết hợp nhiều tiêu thức (địa lý + nhân khẩu + tâm lý + hành vi) để phân đoạn chính xác." },
+
+            // ================= CHƯƠNG 6 =================
+            { id: "c6_m1", ch: 6, type: "MCQ", q: "1. Sản phẩm có thể là:", opts: ["a. Một vật thể", "b. Một ý tưởng", "c. Một dịch vụ", "d. (a) và (c)", "e. Tất cả những điều trên"], ans: 4, exp: "Sản phẩm là bất cứ thứ gì có thể đưa ra thị trường để tạo sự chú ý, mua sắm, sử dụng nhằm thỏa mãn một nhu cầu hay mong muốn." },
+            { id: "c6_m2", ch: 6, type: "MCQ", q: "2. Có thể xem xét một sản phẩm dưới 3 cấp độ. Điểm nào trong các điểm dưới đây không phải là một trong 3 cấp độ đó.", opts: ["a. Sản phẩm hiện thực", "b. Sản phẩm hữu hình", "c. Sản phẩm bổ sung", "d. Những lợi ích cơ bản"], ans: 1, exp: "3 cấp độ sản phẩm gồm: Sản phẩm cốt lõi (lợi ích cơ bản), Sản phẩm hiện thực và Sản phẩm bổ sung." },
+            { id: "c6_m3", ch: 6, type: "MCQ", q: "3. Việc đặt tên, nhãn hiệu riêng cho từng sản phẩm của doanh nghiệp có ưu điểm:", opts: ["a. Cung cấp thông tin về sự khác biệt của từng loại sản phẩm.", "b. Giảm chi phí quảng cáo khi tung ra sản phẩm mới ra thị trường", "c. Không ràng buộc uy tín của doanh nghiệp với một sản phẩm cụ thể.", "d. (a) và (c)", "e. Tất cả đều đúng."], ans: 3, exp: "Đặt tên riêng giúp phân biệt rõ từng sản phẩm và tránh rủi ro ảnh hưởng dây chuyền đến uy tín công ty nếu 1 sản phẩm thất bại (nhưng chi phí quảng cáo ban đầu sẽ cao hơn)." },
+            { id: "c6_m4", ch: 6, type: "MCQ", q: "4. Các sản phẩm mà khi mua khách hàng luôn so sánh về chất lượng, giá cả, kiểu dáng ... được gọi là sản phẩm:", opts: ["a. Mua theo nhu cầu đặc biệt", "b. Mua có lựa chọn", "c. Mua theo nhu cầu thụ động", "d. Sử dụng thường ngày."], ans: 1, exp: "Sản phẩm mua có lựa chọn (Shopping goods) như quần áo, đồ nội thất, điện máy luôn được khách hàng cân nhắc so sánh kỹ." },
+            { id: "c6_m5", ch: 6, type: "MCQ", q: "5. Điều nào sau đây cho thấy bao gói hàng hoá trong điều kiện kinh doanh hiện nay là cần thiết ngoại trừ:", opts: ["a. Các hệ thống cửa hàng tự phục vụ ra đời ngày càng nhiều.", "b. Khách hàng sẵn sàng trả nhiều tiền hơn khi mua hàng hoá, miễn là nó tiện lợi và sang trọng hơn.", "c. Bao gói góp phần tạo nên hình ảnh của doanh nghiệp và của nhãn hiệu hàng hoá", "d. Bao gói tạo khả năng và ý niệm về sự cải tiến hàng hoá", "e. Bao gói làm tăng giá trị sử dụng của hàng hoá."], ans: 4, exp: "Bao gói bảo vệ, khuếch trương và tăng tính tiện lợi chứ không làm thay đổi công dụng cốt lõi (giá trị sử dụng) của hàng hóa bên trong." },
+            { id: "c6_m6", ch: 6, type: "MCQ", q: "6. Bộ phận nhãn hiệu sản phẩm có thể nhận biết được nhưng không thể đọc được là:", opts: ["a. Dấu hiệu của nhãn hiệu", "b. Tên nhãn hiệu", "c. Dấu hiệu đã đăng kí", "d. Bản quyền", "e. Các ưu điểm trên đều sai."], ans: 0, exp: "Dấu hiệu của nhãn hiệu (Brand Mark) là biểu tượng, hình vẽ, màu sắc nhận biết bằng thị giác nhưng không đọc thành lời được." },
+            { id: "c6_m7", ch: 6, type: "MCQ", q: "7. Ưu điểm của việc vận dụng chiến lược đặt tên nhãn hiệu cho riêng từng loại sản phẩm là:", opts: ["a. Danh tiếng của doanh nghiệp không gắn liền với mức độ chấp nhận sản phẩm.", "b. Chi phí cho việc giới thiệu sản phẩm là thấp hơn", "c. Việc giới thiệu sản phẩm mới dễ dàng hơn.", "d. (a) và (b)", "e. Tất cả đều đúng."], ans: 0, exp: "Ưu điểm cốt lõi là tách bạch rủi ro danh tiếng giữa công ty mẹ và từng sản phẩm riêng lẻ." },
+            { id: "c6_m8", ch: 6, type: "MCQ", q: "8. Bao gói tốt có thể là:", opts: ["a. Bảo vệ sản phẩm", "b. Khuếch trương sản phẩm", "c. Tự bán được sản phẩm", "d. Tất cả các điều nêu trên"], ans: 3, exp: "Bao gói hiện đại được ví như 'người bán hàng thầm lặng' với đầy đủ các chức năng trên." },
+            { id: "c6_m9", ch: 6, type: "MCQ", q: "9. Việc một số hãng mỹ phẩm Hàn Quốc mang các sản phẩm đã ở giai đoạn cuối của chu kì sống tại thị trường Hàn Quốc sang thị trường Việt Nam thì đã:", opts: ["a. Làm giảm chi phí nghiên cứu và triển khai sản phẩm mới", "b. Tạo cho những sản phẩm đó một chu kì sống mới", "c. Giảm chi phí Marketing sản phẩm mới", "d. Làm tăng doanh số bán sản phẩm."], ans: 1, exp: "Đưa sản phẩm sang thị trường mới ít phát triển hơn giúp kéo dài hoặc tạo ra một chu kỳ sống mới cho sản phẩm." },
+            { id: "c6_m10", ch: 6, type: "MCQ", q: "10. Thứ tự đúng của các giai đoạn trong chu kì sống của sản phẩm là:", opts: ["a. Tăng trưởng, bão hoà, triển khai, suy thoái", "b. Triển khai, bão hoà, tăng trưởng, suy thoái", "c. Tăng trưởng, suy thoái, bão hoà, triển khai", "d. Không câu nào đúng."], ans: 3, exp: "Trình tự đúng phải là: Triển khai (Giới thiệu) -> Tăng trưởng -> Bão hòa -> Suy thoái." },
+            { id: "c6_m11", ch: 6, type: "MCQ", q: "11. Trong một chu kì sống của một sản phẩm, giai đoạn mà sản phẩm được bán nhanh trên thị trường và mức lợi nhuận tăng nhanh được gọi là:", opts: ["a. Bão hoà", "b. Triển khai", "c. Tăng trưởng", "d. Suy thoái"], ans: 2, exp: "Giai đoạn Tăng trưởng (Growth) có doanh số và lợi nhuận tăng vọt." },
+            { id: "c6_m12", ch: 6, type: "MCQ", q: "12. Công việc nào trong các công việc sau đây mà nhà làm Marketing không nên tiến hành nếu sản phẩm đang ở giai đoạn tăng trưởng của nó?", opts: ["a. Giữ nguyên hoặc nâng cao chất lượng sản phẩm.", "b. Tiếp tục thông tin mạnh mẽ về sản phẩm cho công chúng.", "c. Đánh giá và lựa chọn lại các kênh phân phối", "d. Đưa sản phẩm vào thị trường mới.", "e. Thay đổi đôi chút về thông điệp quảng cáo."], ans: 2, exp: "Ở giai đoạn tăng trưởng cần mở rộng tối đa kênh phân phối chứ không thu hẹp/loại bỏ kênh (việc rà soát loại bỏ kênh kém hiệu quả làm ở giai đoạn suy thoái)." },
+            { id: "c6_m13", ch: 6, type: "MCQ", q: "13. Các sản phẩm tham gia hoàn toàn vào thành phần sản phẩm của nhà sản xuất được gọi là:", opts: ["a. Tài sản cố định", "b. Vật tư dịch vụ", "c. Nguyên vật liệu.", "d. Thiết bị phụ trợ"], ans: 2, exp: "Nguyên vật liệu và chi tiết cấu thành tham gia trực tiếp và hoàn toàn vào cấu trúc sản phẩm cuối cùng." },
+            { id: "c6_m14", ch: 6, type: "MCQ", q: "14. Chất lượng sản phẩm là một trong các công cụ để định vị thị trường, vì vậy chất lượng sản phẩm có thể được đo lường bằng sự chấp nhận của:", opts: ["a. Nhà sản xuất", "b. Đối thủ cạnh tranh", "c. Khách hàng", "d. Đại lý tiêu thụ"], ans: 2, exp: "Trong Marketing, chất lượng sản phẩm được đo bằng cảm nhận và sự chấp nhận của khách hàng." },
+            { id: "c6_tf1", ch: 6, type: "TF", q: "II.1. Các nhà Marketing phải tìm cách bán những lợi ích sản phẩm chứ không phải các tính chất của chúng.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Khách hàng mua lợi ích giải quyết vấn đề của họ chứ không mua thông số kỹ thuật thuần túy." },
+            { id: "c6_tf2", ch: 6, type: "TF", q: "II.2. Bất kì sản phẩm nào được tung ra thị trường đều phải được gắn nhãn hiệu của nhà sản xuất.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Có thể bán dưới nhãn hiệu riêng của nhà phân phối (Private label) hoặc hàng hóa không nhãn hiệu (nông sản thô...)." },
+            { id: "c6_tf3", ch: 6, type: "TF", q: "II.3. Việc sử dụng tên nhãn hiệu đồng nhất cho tất cả các sản phẩm được sản xuất bởi doanh nghiệp sẽ làm tăng chi phí quảng cáo.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Dùng nhãn hiệu chung (nhãn hiệu gia đình) giúp tiết kiệm đáng kể chi phí quảng cáo khi tung sản phẩm mới." },
+            { id: "c6_tf4", ch: 6, type: "TF", q: "II.4. Một yêu cầu của tên nhãn hiệu là nó phải được khác biệt so với các tên nhãn hiệu khác của các sản phẩm cùng loại.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Tính phân biệt giúp khách hàng dễ nhận diện và đủ điều kiện bảo hộ pháp lý." },
+            { id: "c6_tf5", ch: 6, type: "TF", q: "II.5. Việc bổ sung những yếu tố cho một sản phẩm như lắp đặt, bảo hành, sửa chữa dịch vụ sau bán hàng ... làm tăng chi phí, do đó doanh nghiệp không nên làm những việc này.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Đây là cấp độ sản phẩm bổ sung giúp tạo lợi thế cạnh tranh và sự hài lòng vượt trội." },
+            { id: "c6_tf6", ch: 6, type: "TF", q: "II.6. Cách duy nhất để có được sản phẩm mới là doanh nghiệp tự nghiên cứu và thử nghiệm sản phẩm mới đó.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Doanh nghiệp có thể mua lại công ty khác, mua bằng sáng chế hoặc nhượng quyền thương hiệu." },
+            { id: "c6_tf7", ch: 6, type: "TF", q: "II.7. Trong quá trình phát triển sản phẩm mới, thử nghiệm thị trường là giai đoạn trong đó sản phẩm mới cùng với các chương trình Marketing được triển khai trong bối cảnh môi trường thực tế.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Thử nghiệm thị trường đánh giá phản ứng thực tế trước khi thương mại hóa đại trà." },
+            { id: "c6_tf8", ch: 6, type: "TF", q: "II.8. Thông thường, khi chu kì sống của một sản phẩm bắt đầu, doanh nghiệp không cần bỏ nhiều nỗ lực để cho nó diễn tiến.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Giai đoạn triển khai (mở đầu) đòi hỏi chi phí xúc tiến và nỗ lực rất lớn để khách hàng biết đến sản phẩm." },
+            { id: "c6_tf9", ch: 6, type: "TF", q: "II.9. Danh mục sản phẩm có phạm vi hẹp hơn chủng loại sản phẩm.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Danh mục sản phẩm (Product Mix) bao gồm nhiều chủng loại sản phẩm (Product Lines) nên rộng hơn." },
+            { id: "c6_tf10", ch: 6, type: "TF", q: "II.10. Theo quan niệm Marketing, sản phẩm mới là những sản phẩm phải được làm mới hoàn toàn về chất lượng, hình dáng, bao gói, nhãn hiệu.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Sản phẩm mới bao gồm cả sản phẩm mới nguyên gốc, sản phẩm cải tiến, sản phẩm hoàn thiện và nhãn hiệu mới." },
+
+            // ================= CHƯƠNG 7 =================
+            { id: "c7_m1", ch: 7, type: "MCQ", q: "1. Đường cầu về một sản phẩm:", opts: ["a. Phản ánh mối quan hệ giữa giá bán và lượng cầu.", "b. Thường có chiều dốc xuống.", "c. Luôn cho thấy là khi giá càng cao thì lượng cầu càng giảm.", "d. (a) và (b)", "e. Tất cả những điều nêu trên."], ans: 3, exp: "Đường cầu phản ánh quan hệ giữa giá và lượng cầu và thường dốc xuống (trừ một số hàng hóa xa xỉ/Giffen ngoại lệ nên không dùng từ 'luôn luôn')." },
+            { id: "c7_m2", ch: 7, type: "MCQ", q: "2. Các nghiên cứu về mặt hàng gạo cho thấy là khi gạo tăng giá thì lượng cầu về gạo giảm nhẹ. Nhưng tổng doanh thu bán gạo vẫn tăng lên. Đường cầu mặt hàng gạo là đường cầu:", opts: ["a. Đi lên", "b. Co giãn thống nhất", "c. Ít co giãn theo giá", "d. Co giãn theo giá"], ans: 2, exp: "Gạo là hàng thiết yếu nên cầu ít co giãn theo giá (|Ed| < 1); khi giá tăng, doanh thu vẫn tăng." },
+            { id: "c7_m3", ch: 7, type: "MCQ", q: "3. Khi một doanh nghiệp gặp khó khăn do cạnh tranh gay gắt hoặc do nhu cầu thị trường thay đổi quá đột ngột, không kịp ứng phó thì doanh nghiệp nên theo đuổi mục tiêu:", opts: ["a. Dẫn đầu về thị phần", "b. Dẫn đầu về chất lượng", "c. Tối đa hoá lợi nhuận hiện thời", "d. Đảm bảo sống sót", "e. Mục tiêu nào nêu trên cũng phù hợp."], ans: 3, exp: "Khi khủng hoảng hoặc cạnh tranh quá khốc liệt, mục tiêu ngắn hạn hàng đầu là Đảm bảo sống sót." },
+            { id: "c7_m4", ch: 7, type: "MCQ", q: "4. Câu nào trong các câu sau đây không nói về thị trường độc quyền thuần tuý?", opts: ["a. Đường cầu của thị trường cũng là đường cầu của ngành.", "b. Giá được quyết định bởi người mua.", "c. Là thị trường rất hấp dẫn nhưng khó gia nhập.", "d. Giá bán là một trong những công cụ để duy trì và bảo vệ thế độc quyền."], ans: 1, exp: "Trong thị trường độc quyền thuần túy, chỉ có một người bán duy nhất nên người bán là người quyết định giá chứ không phải người mua." },
+            { id: "c7_m5", ch: 7, type: "MCQ", q: "5. Khi sản phẩm của doanh nghiệp có những khác biệt so với những sản phẩm cạnh tranh và sự khác biệt này được khách hàng chấp nhận thì doanh nghiệp nên:", opts: ["a. Định giá theo chi phí sản xuất", "b. Định giá cao hơn sản phẩm cạnh tranh", "c. Định giá thấp hơn sản phẩm cạnh tranh", "d. Định giá theo thời vụ."], ans: 1, exp: "Sự khác biệt tạo ra giá trị gia tăng cảm nhận, cho phép định giá cao hơn đối thủ." },
+            { id: "c7_m6", ch: 7, type: "MCQ", q: "6. Điều kiện nào được nêu ra dưới đây không phải là điều kiện thuận lợi cho việc áp dụng chính sách giá: 'Bám chắc thị trường'", opts: ["a. Thị trường rất nhạy cảm về giá và giá thấp sẽ mở rộng thị trường.", "b. Chi phí sản xuất tăng lên khi sản lượng sản xuất gia tăng", "c. Chi phí phân phối giảm khi lượng hàng bán ra tăng lên", "d. Giá thấp làm nhụt chí của các đối thủ cạnh tranh hiện có và tiềm ẩn."], ans: 1, exp: "Chiến lược giá bám chắc (thâm nhập) đòi hỏi chi phí sản xuất và phân phối phải GIẢM khi sản lượng tăng lên." },
+            { id: "c7_m7", ch: 7, type: "MCQ", q: "7. Bạn mua một bộ sản phẩm Johnson với nhiều loại sản phẩm khác nhau sẽ được mua với giá thấp hơn nếu bạn mua các sản phẩm đó riêng lẻ. Đó chính là do người bán đã định giá:", opts: ["a. Cho những hàng hoá phụ thêm", "b. Cho những chủng loại hàng hoá", "c. Trọn gói", "d. Cho sản phẩm kèm theo bắt buộc"], ans: 2, exp: "Định giá trọn gói (Product Bundle Pricing) gộp nhiều sản phẩm lại và bán với mức giá ưu đãi hơn mua lẻ." },
+            { id: "c7_m8", ch: 7, type: "MCQ", q: "8. Việc định giá của hãng hàng không Vietnam Airline theo hạng Business Class và Economy Class là việc:", opts: ["a. Định giá phân biệt theo giai tầng xã hội", "b. Định giá phân biệt theo nhóm khách hàng", "c. Định giá phân biệt theo địa điểm", "d. Định giá phân biệt theo thời gian", "e. Tất cả"], ans: 1, exp: "Đây là định giá phân biệt theo phân khúc/nhóm khách hàng (hoặc dạng sản phẩm phục vụ từng nhóm khách)." },
+            { id: "c7_m9", ch: 7, type: "MCQ", q: "9. Giá bán lẻ 1kg bột giặt X là 14.000VND/1kg nhưng nếu khách hàng mua từ 6kg trở lên thì tính ra chỉ phải thanh toán 12.000VND/1kg. Doanh nghiệp bán sản phẩm X đang thực hiện chính sách:", opts: ["a. Chiết khấu cho người bán lẻ.", "b. Chiết khấu do thanh toán ngay bằng tiền mặt", "c. Chiết khấu do mua số lượng nhiều", "d. Chiết khấu thời vụ", "e. Chiết khấu thương mại"], ans: 2, exp: "Giảm giá cho khách hàng mua với khối lượng lớn là Chiết khấu số lượng (Quantity Discount)." },
+            { id: "c7_m10", ch: 7, type: "MCQ", q: "10. Trong tình huống nào thì doanh nghiệp cần chủ động hạ giá?", opts: ["a. Năng lực sản xuất dư thừa.", "b. Lượng hàng bán ra không đủ đáp ứng nhu cầu", "c. Lợi nhuận đang tăng lên ở mức cao", "d. Thị phần chiếm giữ đang tăng lên", "e. Khi gặp phải tình trạng 'lạm phát chi phí'"], ans: 0, exp: "Khi năng lực sản xuất dư thừa mà không thể tăng bán bằng xúc tiến/cải tiến sản phẩm, doanh nghiệp chủ động hạ giá để kích cầu." },
+            { id: "c7_m11", ch: 7, type: "MCQ", q: "11. Một doanh nghiệp muốn nâng cao khả năng cạnh tranh trên những vùng thị trường xa nơi sản xuất, cách tiếp cận xác định giá nào sau đây tỏ ra không hiệu quả nhất?", opts: ["a. FOB", "b. Giá thống nhất", "c. Giá trọn gói", "d. Giá tại thời điểm giao hàng"], ans: 0, exp: "Giá FOB (giá giao tại xưởng) bắt khách hàng ở xa chịu toàn bộ phí vận chuyển nên giá đến tay họ rất cao, kém cạnh tranh." },
+            { id: "c7_m12", ch: 7, type: "MCQ", q: "12. Công ty xe Bus Hà Nội giảm giá vé cho những học sinh, sinh viên khi đi xe bus. Đó là việc áp dụng chiến lược:", opts: ["a. Giá trọn gói", "b. Giá hai phần", "c. Giá phân biệt", "d. Giá theo hình ảnh", "e. Giá chiết khấu"], ans: 2, exp: "Định giá phân biệt theo đối tượng khách hàng (ưu đãi cho học sinh, sinh viên)." },
+            { id: "c7_m13", ch: 7, type: "MCQ", q: "13. Mục tiêu định giá tối đa hoá lợi nhuận thì tương ứng với kiểu chiến lược giá:", opts: ["a. Thẩm thấu thị trường", "b. Trung hoà", "c. Hớt phần ngon", "d. Trọn gói"], ans: 2, exp: "Chiến lược giá 'Hớt phần ngon' (Market-skimming) đặt giá cao ban đầu để tối đa hóa lợi nhuận trên từng phân khúc sẵn sàng trả giá cao." },
+            { id: "c7_m14", ch: 7, type: "MCQ", q: "14. Phương pháp định giá chỉ dựa vào chi phí có hạn chế lớn nhất là:", opts: ["a. Doanh nghiệp có thể bị lỗ", "b. Không biết chắc là có bán được hết số sản phẩm dự tính ban đầu hay không?", "c. Không tính đến mức giá của đối thủ cạnh tranh", "d. Tất cả", "e. (b) và (c)"], ans: 4, exp: "Định giá cộng lãi vào chi phí bỏ qua yếu tố cầu thị trường (có bán hết sản lượng dự kiến không) và giá của đối thủ cạnh tranh." },
+            { id: "c7_m15", ch: 7, type: "MCQ", q: "15. Trong trường hợp nào sau đây thì doanh nghiệp nên chủ động tăng giá?", opts: ["a. Năng lực sản xuất dư thừa", "b. Cầu quá mức", "c. Thị phần đang có xu hướng giảm", "d. Nền kinh tế đang suy thoái", "e. Không có trường hợp nào cả"], ans: 1, exp: "Hai nguyên nhân chính dẫn đến chủ động tăng giá là 'Lạm phát chi phí' và 'Cầu quá mức' (cung không đủ cầu)." },
+            { id: "c7_tf1", ch: 7, type: "TF", q: "II.1. Giá cả là yếu tố duy nhất trong hệ thống Marketing Mix tạo ra doanh thu còn các yếu tố khác thể hiện chi phí.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Sản phẩm, Phân phối và Xúc tiến đều tiêu tốn chi phí đầu tư, chỉ có Giá trực tiếp mang lại doanh thu." },
+            { id: "c7_tf2", ch: 7, type: "TF", q: "II.2. Xây dựng chiến lược giá cho doanh nghiệp chỉ có nghĩa là xác định cho mỗi loại sản phẩm của doanh nghiệp một mức giá nhất định.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Chiến lược giá là cả một cơ cấu giá linh hoạt thay đổi theo chu kỳ sống, địa lý, chiết khấu, tâm lý và phản ứng cạnh tranh." },
+            { id: "c7_tf3", ch: 7, type: "TF", q: "II.3. Đường cầu về một sản phẩm luôn là đường dốc xuống.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Với hàng hóa xa xỉ phô trương (hiệu ứng Veblen) hoặc hàng hóa Giffen, đường cầu có thể dốc lên ở một khoảng giá nhất định." },
+            { id: "c7_tf4", ch: 7, type: "TF", q: "II.4. Nếu doanh nghiệp đang ở trong một thị trường cạnh tranh hoàn hảo thì việc doanh nghiệp quyết định một mức giá cho riêng mình là không có ý nghĩa.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Trong cạnh tranh hoàn hảo, doanh nghiệp là người chấp nhận giá thị trường." },
+            { id: "c7_tf5", ch: 7, type: "TF", q: "II.5. Nếu đối thủ cạnh tranh giảm giá bán thì doanh nghiệp cũng phải nên giảm giá theo để không mất những khách hàng hiện tại.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Doanh nghiệp có thể chọn cách giữ nguyên giá và nâng cao giá trị cảm nhận, cải tiến chất lượng hoặc tung thương hiệu chiến đấu giá rẻ riêng." },
+            { id: "c7_tf6", ch: 7, type: "TF", q: "II.6. Giá CIF là giá mà người bán không phải chịu chi phí vận chuyển và chi phí bảo hiểm hàng hoá đến nơi người mua lựa chọn.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. CIF (Cost, Insurance and Freight) nghĩa là người bán chịu cả tiền hàng, bảo hiểm và cước vận chuyển đến cảng đích." },
+            { id: "c7_tf7", ch: 7, type: "TF", q: "II.7. Chiến lược 'hớt phần ngon' là chiến lược đặt giá bán cho một sản phẩm ở mức thấp nhất có thể để chiếm được phần lớn thị trường.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Đó là mô tả của chiến lược 'Bám chắc thị trường' (thâm nhập); 'Hớt phần ngon' là đặt giá cao nhất có thể." },
+            { id: "c7_tf8", ch: 7, type: "TF", q: "II.8. Giá thống nhất bao gồm chi phí vận chuyển nghĩa là người mua ở gần thì được mua với giá thấp hơn, còn người mua ở xa thì phải mua với giá cao hơn.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Giá thống nhất (Uniform delivered pricing) áp dụng cùng một mức giá như nhau cho mọi khách hàng bất kể gần hay xa." },
+            { id: "c7_tf9", ch: 7, type: "TF", q: "II.9. Nếu các yếu tố khác không đổi thì khi cầu về một sản phẩm vượt qua cung về sản phẩm đó thì doanh nghiệp nên tăng giá bán sản phẩm.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Khi cầu vượt cung (cầu quá mức), doanh nghiệp có thể tăng giá để tối ưu lợi nhuận." },
+            { id: "c7_tf10", ch: 7, type: "TF", q: "II.10. Việc giảm giá cho những cuộc gọi vào ban đêm hoặc ngày nghỉ, ngày lễ tết được gọi là chính sách định giá hai phần.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Đây là chính sách Định giá phân biệt theo thời gian." },
+
+            // ================= CHƯƠNG 8 =================
+            { id: "c8_m1", ch: 8, type: "MCQ", q: "1. Trong kênh Marketing trực tiếp:", opts: ["a. Người bán buôn và bán lẻ xen vào giữa người sản xuất trực tiếp và người tiêu dùng.", "b. Phải có người bán buôn", "c. Người sản xuất bán hàng trực tiếp cho người tiêu dùng", "d. Tất cả đều sai"], ans: 2, exp: "Kênh trực tiếp (kênh không cấp) không có bất kỳ trung gian nào giữa nhà sản xuất và người tiêu dùng." },
+            { id: "c8_m2", ch: 8, type: "MCQ", q: "2. Công ty sữa Mộc Châu đưa sản phẩm của mình cho các cửa hàng tiêu thụ sản phẩm, sau đó các cửa hàng này bán sản phẩm của mình cho người tiêu dùng. Công ty sữa Mộc Châu tổ chức hệ thống kênh Marketing:", opts: ["a. Trực tiếp", "b. Một cấp", "c. Hai cấp", "d. Ba cấp", "e. Không thuộc loại nào kể trên."], ans: 1, exp: "Nhà sản xuất -> Nhà bán lẻ (cửa hàng) -> Người tiêu dùng: có 1 cấp trung gian (kênh 1 cấp)." },
+            { id: "c8_m3", ch: 8, type: "MCQ", q: "3. Định nghĩa nào sau đây đúng với một nhà bán buôn trong kênh phân phối?", opts: ["a. Là trung gian thực hiện chức năng phân phối trên thị trường công nghiệp", "b. Là trung gian có quyền hành động hợp pháp thay cho nhà sản xuất.", "c. Là trung gian bán hàng hoá và dịch vụ cho các trung gian khác.", "d. Là trung gian bán hàng hoá trực tiếp cho người tiêu dùng cuối cùng."], ans: 2, exp: "Bán buôn là bán hàng hóa/dịch vụ cho những người mua để bán lại (nhà bán lẻ) hoặc sử dụng vào mục đích kinh doanh." },
+            { id: "c8_m4", ch: 8, type: "MCQ", q: "4. Công ty bia Việt Hà bán sản phẩm bia của mình thông qua các cửa hàng bán lẻ trên khắp miền Bắc và mục tiêu của công ty là có nhiều điểm bán lẻ càng tốt. Phương thức phân phối này được gọi là:", opts: ["a. Phân phối có chọn lọc", "b. Phân phối rộng rãi", "c. Phân phối đặc quyền cho các cửa hàng bán lẻ", "d. Phân phối theo kênh hai cấp"], ans: 1, exp: "Phân phối rộng rãi (Intensive distribution) đưa hàng hóa vào càng nhiều điểm bán càng tốt, phù hợp với hàng tiêu dùng thiết yếu." },
+            { id: "c8_m5", ch: 8, type: "MCQ", q: "5. Các xung đột trong kênh:", opts: ["a. Gồm có xung đột theo chiều dọc và theo chiều ngang", "b. Có thể làm giảm hiệu quả của kênh", "c. Có thể làm tăng hiệu quả của kênh", "d. (a) và (b)", "e. Tất cả"], ans: 4, exp: "Xung đột kênh gồm chiều dọc & chiều ngang; nếu quá mức sẽ phá vỡ kênh, nhưng xung đột lành mạnh ở mức vừa phải có thể thúc đẩy các thành viên đổi mới và tăng hiệu quả kênh." },
+            { id: "c8_m6", ch: 8, type: "MCQ", q: "6. Các nhà sản xuất sử dụng những người trung gian phân phối vì những lý do sau đây, ngoại trừ:", opts: ["a. Các nhà sản xuất thường không có đủ nguồn lực tài chính để thực hiện cả chức năng phân phối.", "b. Các nhà sản xuất nhận thấy rõ hiệu quả của việc chuyên môn hoá", "c. Các nhà sản xuất không muốn tham gia vào việc phân phối sản phẩm", "d. Không câu nào đúng"], ans: 2, exp: "Nhà sản xuất dùng trung gian vì hiệu quả kinh tế, chuyên môn hóa và tiết kiệm nguồn lực, chứ không phải vì 'không muốn' quan tâm đến phân phối." },
+            { id: "c8_m7", ch: 8, type: "MCQ", q: "7. Một kênh phân phối được gọi là kênh dài nếu:", opts: ["a. Có số lượng nhiều các trung gian Marketing", "b. Có số lượng nhiều các trung gian ở mỗi cấp độ kênh phân phối", "c. Có nhiều cấp độ trung gian trong kênh.", "d. Tất cả đều đúng"], ans: 2, exp: "Chiều dài của kênh được đo bằng số lượng các cấp độ trung gian có mặt trong kênh." },
+            { id: "c8_m8", ch: 8, type: "MCQ", q: "8. Kênh phân phối:", opts: ["a. Là tập hợp các tổ chức và cá nhân tham gia vào dòng chảy hàng hoá từ người sản xuất đến khách hàng của họ", "b. Phải có ít nhất một cấp trung gian", "c. Phải có sự tham gia của các công ty kho vận", "d. Tất cả đều đúng"], ans: 0, exp: "Định nghĩa chuẩn của Kênh phân phối (bao gồm cả kênh trực tiếp không có trung gian)." },
+            { id: "c8_m9", ch: 8, type: "MCQ", q: "9. Câu nào trong các câu sau đây thể hiện đúng nhất sự khác nhau giữa kênh marketing truyền thống và VMS?", opts: ["a. Kênh phân phối truyền thống là kênh phân phối được tổ chức theo kiểu cũ, còn VMS được tổ chức theo kiểu mới.", "b. Kênh phân phối truyền thống chỉ có nhà sản xuất và người tiêu dùng, còn VMS được tổ chức theo kiểu mới.", "c. Các thành viên trong kênh phân phối truyền thống hoạt động vì lợi ích riêng của họ còn trong kênh VMS thì các thành viên hoạt động như một thể thống nhất vì mục tiêu chung.", "d. Trong kênh phân phối truyền thống không có hợp đồng ràng buộc giữa các bên còn ở VMS thì phải có hợp đồng."], ans: 2, exp: "Kênh truyền thống gồm các thành viên độc lập tối đa hóa lợi nhuận riêng; VMS (Vertical Marketing System) liên kết thành một thể thống nhất." },
+            { id: "c8_m10", ch: 8, type: "MCQ", q: "10. Trong các câu sau đây nói về ngành bán lẻ, câu nào không đúng?", opts: ["a. Bán lẻ là việc bán hàng cho người tiêu dùng cuối cùng", "b. Bán lẻ là một ngành lớn", "c. Người sản xuất và người bán buôn không thể trực tiếp bán lẻ", "d. Bán lẻ có thể được thực hiện qua các nhân viên bán hàng, qua thư bán hàng, qua điện thoại và bán hàng tại nhà"], ans: 2, exp: "Nhà sản xuất và nhà bán buôn hoàn toàn có thể mở cửa hàng hoặc kênh trực tuyến để trực tiếp bán lẻ cho người tiêu dùng." },
+            { id: "c8_m11", ch: 8, type: "MCQ", q: "11. Việc bán hàng cho các cá nhân và doanh nghiệp để họ bán lại hoặc sử dụng vào mục đích kinh doanh được gọi là:", opts: ["a. Bán lẻ", "b. Bán buôn", "c. Liên doanh", "d. Sản xuất"], ans: 1, exp: "Khái niệm hoạt động Bán buôn." },
+            { id: "c8_m12", ch: 8, type: "MCQ", q: "12. Trong các quyết định sau đây, quyết định nào không phải là một trong các quyết định cơ bản về sản phẩm mà người bán lẻ thông qua?", opts: ["a. Về chủng loại hàng hoá", "b. Về cơ cấu dịch vụ", "c. Về bầu không khí (cách trưng bày hàng hoá)", "d. Về thị trường mục tiêu"], ans: 3, exp: "Quyết định về thị trường mục tiêu là bước đầu tiên mang tính chiến lược chung trước khi ra các quyết định về sản phẩm, giá, xúc tiến, địa điểm." },
+            { id: "c8_m13", ch: 8, type: "MCQ", q: "13. Việc các nhà sản xuất hỗ trợ cho những nhà bán lẻ trong việc trưng bày hàng hoá và tư vấn cho khách hàng là thực hiện chức năng nào trong các chức năng sau đây?", opts: ["a. Thiết lập các mối quan hệ", "b. San sẻ rủi ro", "c. Tài trợ", "d. Xúc tiến bán hàng"], ans: 3, exp: "Hỗ trợ trưng bày tại điểm bán (POSM) và tư vấn thúc đẩy tiêu thụ thuộc chức năng Xúc tiến bán hàng trong kênh." },
+            { id: "c8_m14", ch: 8, type: "MCQ", q: "14. Bán hàng tại nhà người tiêu dùng:", opts: ["a. Là bán lẻ", "b. Là Marketing trực tiếp", "c. Là việc bán hàng không qua trung gian", "d. Tất cả đều sai."], ans: 0, exp: "Bán hàng tận nhà cho người tiêu dùng cuối cùng thuộc hình thức Bán lẻ không qua cửa hiệu." },
+            { id: "c8_tf1", ch: 8, type: "TF", q: "II.1. Kênh phân phối một cấp còn gọi là kênh phân phối trực tiếp?", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Kênh trực tiếp là kênh 0 cấp (không có trung gian)." },
+            { id: "c8_tf2", ch: 8, type: "TF", q: "II.2. Theo các nhà sản xuất, khi số cấp trong kênh tăng lên thì việc kiểm tra giám sát của các nhà sản xuất với hàng hoá của mình sẽ được nhẹ bớt đi.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Kênh càng nhiều cấp thì nhà sản xuất càng khó kiểm soát giá cả, chất lượng bảo quản và dịch vụ khách hàng." },
+            { id: "c8_tf3", ch: 8, type: "TF", q: "II.3. Điểm khác biệt chủ yếu của hệ thống kênh Marketing liên kết dọc (VMS) so với kênh Marketing truyền thống là các thành viên trong kênh hoạt động như một thể thống nhất.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. VMS hoạt động đồng bộ như một hệ thống thống nhất." },
+            { id: "c8_tf4", ch: 8, type: "TF", q: "II.4. Phương thức phân phối chọn lọc diễn ra khi sản phẩm được bán ở càng nhiều điểm bán lẻ càng tốt.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Bán ở càng nhiều điểm bán càng tốt là phân phối rộng rãi." },
+            { id: "c8_tf5", ch: 8, type: "TF", q: "II.5. Xung đột chiều ngang trong kênh là xung đột giữa các trung gian ở cùng một cấp độ phân phối.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Ví dụ: hai đại lý bán lẻ cùng cấp cạnh tranh lấn sân hoặc phá giá lẫn nhau." },
+            { id: "c8_tf6", ch: 8, type: "TF", q: "II.6. Nếu khách hàng mục tiêu càng ở phân tán địa lý thì kênh phân phối càng phải ngắn để tiết kiệm chi phí.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Khách hàng phân tán rộng trên diện tích địa lý lớn thì kênh phân phối càng cần dài và rộng thông qua các nhà bán buôn, bán lẻ địa phương." },
+            { id: "c8_tf7", ch: 8, type: "TF", q: "II.7. Với những sản phẩm dễ hỏng thì kênh phân phối phải càng ngắn càng tốt.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Hàng tươi sống, dễ hư hỏng cần đưa trực tiếp và nhanh nhất đến tay người tiêu dùng." },
+            { id: "c8_tf8", ch: 8, type: "TF", q: "II.8. Các quyết định về địa điểm mở cửa hàng bán lẻ ít ảnh hưởng đến khả năng thu hút khách hàng của cửa hàng tự do.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Địa điểm (Location) là yếu tố sống còn quyết định sự thành bại của bán lẻ." },
+            { id: "c8_tf9", ch: 8, type: "TF", q: "II.9. Các tổ chức bán buôn, bán lẻ là các doanh nghiệp độc lập không nắm quyền sở hữu đối với hàng hoá mà họ bán.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Nhà bán buôn và bán lẻ có mua đứt và nắm quyền sở hữu hàng hóa (khác với đại lý và môi giới không nắm quyền sở hữu)." },
+            { id: "c8_tf10", ch: 8, type: "TF", q: "II.10. Nhà bán buôn thường đặt địa điểm ở những nơi mà tiền thuê địa điểm thấp, chi phí cho trưng bày hàng hoá thấp.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Nhà bán buôn cần kho bãi diện tích lớn và không cần mặt tiền trung tâm đắt đỏ như nhà bán lẻ." },
+
+            // ================= CHƯƠNG 9 =================
+            { id: "c9_m1", ch: 9, type: "MCQ", q: "1. Quá trình mà các ý tưởng được chuyển thành những hình thức có tính biểu tượng được gọi là:", opts: ["a. Mã hoá", "b. Giải mã", "c. Liên hệ ngược", "d. Nhiễu", "e. Phương tiện truyền thông"], ans: 0, exp: "Mã hóa (Encoding) là chuyển ý tưởng truyền thông thành từ ngữ, hình ảnh, âm thanh, biểu tượng." },
+            { id: "c9_m2", ch: 9, type: "MCQ", q: "2. Truyền thông Marketing khó thành công nhất khi:", opts: ["a. Mã hoá thông tin nhưng không giải mã được", "b. Người truyền tin và người nhận tin không trực tiếp nói chuyện với nhau", "c. Có nhiều nhiễu trong quá trình truyền tin", "d. Người truyền tin và người nhận tin không có cùng mặt bằng nhận thức."], ans: 3, exp: "Nếu không có chung mặt bằng nhận thức (kinh nghiệm, ngôn ngữ, văn hóa), người nhận sẽ không thể giải mã đúng thông điệp." },
+            { id: "c9_m3", ch: 9, type: "MCQ", q: "3. Theo mô hình AKLPCP, các trạng thái liên quan đến việc mua hàng của một khách hàng lần lượt là:", opts: ["a. Nhận biết, hiểu, ưa chuộng, thiện cảm, ý định mua, hành động mua.", "b. Nhận biết, thiện cảm, ưa chuộng, hành động mua.", "c. Nhận biết, ý định mua, ưa chuộng, hành động mua", "d. Không câu nào đúng."], ans: 3, exp: "Trình tự đúng của mô hình bậc thang hiệu ứng (AKLPCP) là: Nhận biết (Awareness) -> Hiểu (Knowledge) -> Thiện cảm (Liking) -> Ưa chuộng (Preference) -> Ý định mua/Tin tưởng (Conviction) -> Hành động mua (Purchase)." },
+            { id: "c9_m4", ch: 9, type: "MCQ", q: "4. Việc giới thiệu những tính năng ưu việt của một sản phẩm qua bao gói của sản phẩm đó được xem như là:", opts: ["a. Quan hệ công chúng", "b. Bán hàng cá nhân", "c. Bán hàng qua bao gói", "d. Quảng cáo"], ans: 3, exp: "Truyền thông thông tin sản phẩm trên bao bì được xếp vào hình thức quảng cáo / truyền thông phi cá nhân." },
+            { id: "c9_m5", ch: 9, type: "MCQ", q: "5. Bản chất của các hoạt động xúc tiến hỗn hợp là:", opts: ["a. Chiến lược tập trung nỗ lực vào việc bán hàng", "b. Xúc tiến thương mại", "c. Truyền thông tin về doanh nghiệp, về sản phẩm đối với khách hàng", "d. Xúc tiến bán"], ans: 2, exp: "Bản chất của Xúc tiến hỗn hợp (Promotion Mix) chính là Truyền thông Marketing tích hợp." },
+            { id: "c9_m6", ch: 9, type: "MCQ", q: "6. Một thông điệp có nội dung đề cập đến lợi ích tiêu dùng mà khách hàng sẽ nhận được khi tiêu dùng một sản phẩm. Đó chính là sự hấp dẫn về:", opts: ["a. Cảm xúc", "b. Lợi ích kinh tế", "c. Tình cảm", "d. Đạo đức"], ans: 1, exp: "Đánh vào tính năng, chất lượng, tiết kiệm và lợi ích thực tế của sản phẩm là sự hấp dẫn hợp lý / lợi ích kinh tế." },
+            { id: "c9_m7", ch: 9, type: "MCQ", q: "7. Trong giai đoạn giới thiệu thuộc chu kỳ sống của một sản phẩm tiêu dùng:", opts: ["a. Việc bán hàng cá nhân được chú trọng nhiều hơn so với quảng cáo", "b. Quảng cáo và tuyên truyền là các biện pháp thích hợp nhằm tạo ra sự nhận biết của khách hàng tiềm ẩn.", "c. Không có khuyến mại", "d. Không có tuyên truyền"], ans: 1, exp: "Ở giai đoạn giới thiệu, quảng cáo và PR/tuyên truyền hiệu quả nhất để tạo độ nhận biết rộng rãi." },
+            { id: "c9_m8", ch: 9, type: "MCQ", q: "8. Bán hàng cá nhân tốt hơn quảng cáo khi:", opts: ["a. Thị trường mục tiêu lớn và trải rộng", "b. Doanh nghiệp có rất nhiều khách hàng tiềm năng", "c. Các thông tin phản hồi ngay lập tức", "d. Muốn giảm chi phí Marketing"], ans: 2, exp: "Bán hàng cá nhân là giao tiếp trực tiếp hai chiều nên nhận được phản hồi ngay lập tức và điều chỉnh lời chào hàng kịp thời." },
+            { id: "c9_m9", ch: 9, type: "MCQ", q: "9. Các hình thức xúc tiến bán có thể là:", opts: ["a. Xúc tiến với người tiêu dùng", "b. Xúc tiến với các trung tâm thương mại", "c. Xúc tiến với các trung gian trong kênh", "d. (a) và (c)", "e. Tất cả"], ans: 3, exp: "Xúc tiến bán (Sales Promotion) gồm: Khuyến mãi người tiêu dùng, Khuyến mãi thương mại (trung gian kênh) và Xúc tiến lực lượng bán hàng." },
+            { id: "c9_m10", ch: 9, type: "MCQ", q: "10. Việc một doanh nghiệp giao tiếp với các nhà làm luật để ủng hộ hay cản trở một sắc luật được gọi là:", opts: ["a. Tham khảo ý kiến", "b. Vận động hành lang", "c. Truyền thông công ty", "d. Tuyên truyền về sản phẩm"], ans: 1, exp: "Định nghĩa của hoạt động Vận động hành lang (Lobbying) trong Quan hệ công chúng (PR)." },
+            { id: "c9_m11", ch: 9, type: "MCQ", q: "11. Trong số các hoạt động xúc tiến hỗn hợp, hoạt động nào có tác dụng thiết lập các mối quan hệ phong phú, đa dạng với khách hàng?", opts: ["a. Quảng cáo", "b. Bán hàng cá nhân", "c. Xúc tiến bán", "d. Quan hệ công chúng"], ans: 1, exp: "Bán hàng cá nhân giúp xây dựng mối quan hệ cá nhân sâu sắc, trực tiếp và bền chặt với từng khách hàng." },
+            { id: "c9_m12", ch: 9, type: "MCQ", q: "12. Nhiệm vụ nào dưới đây không phải là nhiệm vụ của người bán hàng trực tiếp?", opts: ["a. Tìm kiếm khách hàng mới", "b. Thiết kế sản phẩm cho phù hợp với yêu cầu của khách hàng", "c. Truyền đạt thông tin về sản phẩm cho khách hàng", "d. Cung cấp dịch vụ trước và sau khi bán", "e. Nghiên cứu và thu thập thông tin về thị trường."], ans: 1, exp: "Thiết kế sản phẩm là nhiệm vụ của bộ phận R&D và kỹ thuật, không phải nhiệm vụ trực tiếp của nhân viên bán hàng." },
+            { id: "c9_m13", ch: 9, type: "MCQ", q: "13. Marketing trực tiếp:", opts: ["a. Là việc gặp gỡ khách hàng và trực tiếp bán hàng", "b. Thường là sự kết hợp của 3 yếu tố quảng cáo, xúc tiến bán hàng và bán hàng cá nhân.", "c. Giúp cho khách hàng lựa chọn và đặt hàng thuận lợi và tiết kiệm thời gian", "d. (a) và (c)", "e. Tất cả"], ans: 2, exp: "Marketing trực tiếp (qua thư, điện thoại, email, catalog, internet) giúp khách hàng đặt mua thuận tiện mà không cần gặp mặt trực tiếp." },
+            { id: "c9_m14", ch: 9, type: "MCQ", q: "14. Trong thị trường các yếu tố sản xuất, công cụ xúc tiến hỗn hợp nào thường giúp cho doanh nghiệp đạt hiệu quả cao nhất?", opts: ["a. Quảng cáo", "b. Tuyên truyền", "c. Bán hàng cá nhân", "d. Xúc tiến bán"], ans: 2, exp: "Trên thị trường công nghiệp (B2B), sản phẩm phức tạp và giá trị lớn nên Bán hàng cá nhân là công cụ hiệu quả nhất." },
+            { id: "c9_m15", ch: 9, type: "MCQ", q: "15. Khi áp dụng chiến lược đẩy, công cụ nào trong các công cụ sau đây phát huy tác dụng cao nhất?", opts: ["a. Quảng cáo", "b. Tuyên truyền", "c. Ưu đãi trung gian", "d. Không có công cụ nào"], ans: 2, exp: "Chiến lược đẩy (Push strategy) tập trung vào lực lượng bán hàng và ưu đãi cho các trung gian phân phối để họ đẩy hàng ra thị trường." },
+            { id: "c9_tf1", ch: 9, type: "TF", q: "II.1. Việc đóng góp của một doanh nghiệp vào quỹ từ thiện được coi là một trong những hoạt động thuộc quan hệ công chúng.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Tài trợ cộng đồng, từ thiện là công cụ phổ biến của Quan hệ công chúng (PR)." },
+            { id: "c9_tf2", ch: 9, type: "TF", q: "II.2. Việc bán hàng qua mạng Internet của siêu thị Intimex được xem là hoạt động bán hàng cá nhân.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Bán hàng qua mạng Internet thuộc hình thức Marketing trực tiếp / Thương mại điện tử." },
+            { id: "c9_tf3", ch: 9, type: "TF", q: "II.3. Quảng cáo là một cách hữu hiệu để tiếp cận đông đảo người mua phân tán về mặt địa lý với chi phí thấp nhất cho mỗi lần tiếp xúc.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Quảng cáo đại chúng có chi phí tính trên mỗi lượt tiếp xúc (CPM) thấp nhất." },
+            { id: "c9_tf4", ch: 9, type: "TF", q: "II.4. Bán hàng cá nhân là phương pháp tiếp cận khách hàng tốn kém nhất tính cho một lần tiếp xúc.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Chi phí lương, hoa hồng và đi lại cho nhân viên bán hàng trên mỗi cuộc gặp là cao nhất." },
+            { id: "c9_tf5", ch: 9, type: "TF", q: "II.5. Quảng cáo trên radio là hình thức truyền thông trực tiếp được thực hiện bằng kinh phí của người quảng cáo.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Quảng cáo là hình thức truyền thông GIÁN TIẾP (phi cá nhân), không phải truyền thông trực tiếp." },
+            { id: "c9_tf6", ch: 9, type: "TF", q: "II.6. Quảng cáo trên báo chí thường tốn kém hơn quảng cáo trên truyền hình.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Quảng cáo truyền hình tốn kém hơn rất nhiều so với báo chí." },
+            { id: "c9_tf7", ch: 9, type: "TF", q: "II.7. Căn cứ duy nhất để xác định ngân sách cho quảng cáo là dựa vào doanh thu bán hàng.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Có 4 phương pháp xác định ngân sách: Tùy khả năng, Tỷ lệ phần trăm doanh số, Cân bằng cạnh tranh và Căn cứ mục tiêu - nhiệm vụ." },
+            { id: "c9_tf8", ch: 9, type: "TF", q: "II.8. Cửa hàng Rinnai tặng quà cho 100 khách hàng đầu tiên đến mua hàng, đó chính là hoạt động xúc tiến bán.", opts: ["Đúng", "Sai"], ans: 0, exp: "ĐÚNG. Tặng quà khuyến mãi kích thích mua ngay là công cụ của Xúc tiến bán." },
+            { id: "c9_tf9", ch: 9, type: "TF", q: "II.9. Việc đưa ra công chúng một bài báo hay về doanh nghiệp là một trong các hoạt động quảng cáo.", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Bài báo viết về doanh nghiệp trên phương tiện truyền thông (không phải mua chỗ quảng cáo) là hoạt động Tuyên truyền / Quan hệ công chúng (PR)." },
+            { id: "c9_tf10", ch: 9, type: "TF", q: "II.10. Các tổ chức phi lợi nhuận không cần thiết phải làm công tác truyền thông trong Marketing!", opts: ["Đúng", "Sai"], ans: 1, exp: "SAI. Tổ chức phi lợi nhuận rất cần truyền thông để kêu gọi tài trợ, tình nguyện viên và nâng cao nhận thức xã hội." }
+        ];
+
+        // =========================================================================
+        // 2. VIETNAMESE VOICE EXPLANATION ENGINE (WEB SPEECH API) & LIQUID GLASS SFX
+        // =========================================================================
+        let audioCtx = null;
+        let sfxEnabled = true;
+        let voiceExplainEnabled = true;
+        let selectedViVoice = null;
+
+        function loadVietnameseVoice() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices.length) return;
+            // Prioritize natural Vietnamese voices (Google Tiếng Việt / Microsoft HoaiMy / An / Linh)
+            selectedViVoice =
+                voices.find(v => v.lang.toLowerCase().includes('vi') && v.name.toLowerCase().includes('google')) ||
+                voices.find(v => v.lang.toLowerCase().includes('vi') && (v.name.toLowerCase().includes('hoaimy') || v.name.toLowerCase().includes('linh'))) ||
+                voices.find(v => v.lang.toLowerCase().includes('vi')) ||
+                null;
+        }
+
+        if ('speechSynthesis' in window) {
+            loadVietnameseVoice();
+            window.speechSynthesis.onvoiceschanged = loadVietnameseVoice;
+        }
+
+        function setVoiceSpeakingVisual(isSpeaking) {
+            const wave = document.getElementById('voiceWaveIndicator');
+            if (!wave) return;
+            wave.classList.toggle('voice-speaking', isSpeaking);
+        }
+
+        function stopVoiceSpeech() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            setVoiceSpeakingVisual(false);
+        }
+
+        function speakExplanationText(explanationText, forceSpeak = false) {
+            if (!forceSpeak && !voiceExplainEnabled) return;
+            if (!('speechSynthesis' in window) || !explanationText) return;
+
+            stopVoiceSpeech();
+            loadVietnameseVoice();
+
+            // Clean up prefix like "ĐÚNG." or "SAI." so voice reads smoothly
+            const cleanText = explanationText
+                .replace(/^ĐÚNG\.\s*/i, 'Chính xác. ')
+                .replace(/^SAI\.\s*/i, 'Đáp án là Sai vì ');
+
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = 'vi-VN';
+            if (selectedViVoice) {
+                utterance.voice = selectedViVoice;
+            }
+            utterance.rate = 1.04;
+            utterance.pitch = 1.02;
+            utterance.volume = 1.0;
+
+            utterance.onstart = () => setVoiceSpeakingVisual(true);
+            utterance.onend = () => setVoiceSpeakingVisual(false);
+            utterance.onerror = () => setVoiceSpeakingVisual(false);
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function replayCurrentExplanation() {
+            const q = state.activeList[state.currentIndex];
+            if (q && q.exp) {
+                speakExplanationText(q.exp, true);
+            }
+        }
+
+        function toggleVoiceExplain() {
+            voiceExplainEnabled = !voiceExplainEnabled;
+            const btn = document.getElementById('voiceToggleBtn');
+            const label = document.getElementById('voiceToggleLabel');
+            if (voiceExplainEnabled) {
+                label.textContent = '🗣️ Giải thích giọng nói: BẬT';
+                btn.className = 'liquid-glass-pill rounded-2xl px-3.5 py-2.5 text-xs font-extrabold text-emerald-200 border-emerald-400/40 cursor-pointer flex items-center gap-2';
+                const q = state.activeList[state.currentIndex];
+                if (q && state.progress[q.id]?.solved) {
+                    speakExplanationText(q.exp, true);
+                }
+            } else {
+                stopVoiceSpeech();
+                label.textContent = '🔇 Giải thích giọng nói: TẮT';
+                btn.className = 'liquid-glass-pill rounded-2xl px-3.5 py-2.5 text-xs font-bold text-slate-400 border-white/15 cursor-pointer flex items-center gap-2';
+            }
+        }
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSfx() {
+            sfxEnabled = !sfxEnabled;
+            document.getElementById('sfxToggleBtn').textContent = sfxEnabled ? "🔔" : "🔕";
+        }
+
+        // Wrong Answer Sound Effect (Soft Low Pulse)
+        function playWrongSound() {
+            if (!sfxEnabled) return;
+            initAudioContext();
+            const now = audioCtx.currentTime;
+
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc1.type = 'sawtooth';
+            osc2.type = 'triangle';
+            osc1.frequency.setValueAtTime(145, now);
+            osc1.frequency.linearRampToValueAtTime(92, now + 0.28);
+            osc2.frequency.setValueAtTime(138, now);
+            osc2.frequency.linearRampToValueAtTime(86, now + 0.28);
+
+            gain.gain.setValueAtTime(0.11, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+
+            osc1.connect(gain);
+            osc2.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + 0.31);
+            osc2.stop(now + 0.31);
+        }
+
+        // Clean Apple Liquid Glass Crystal Chime on Correct Answer (No SIUUU)
+        function playCrystalCorrectChime(earnedPoints = 100) {
+            if (sfxEnabled) {
+                initAudioContext();
+                const now = audioCtx.currentTime;
+                const notes = [587.33, 739.99, 880.00, 1174.66]; // D Major 9th crystal shimmer
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.045);
+
+                    gain.gain.setValueAtTime(0.001, now + idx * 0.045);
+                    gain.gain.linearRampToValueAtTime(0.09, now + idx * 0.045 + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.65 + idx * 0.05);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + idx * 0.045);
+                    osc.stop(now + 0.7 + idx * 0.05);
+                });
+            }
+
+            // Subtle floating Aura badge
+            const overlay = document.getElementById('auraToastOverlay');
+            document.getElementById('auraToastValue').textContent = `+${earnedPoints} AURA ✨`;
+            overlay.classList.remove('hidden', 'aura-toast-popup');
+            void overlay.offsetWidth;
+            overlay.classList.add('aura-toast-popup');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+            }, 1150);
+        }
+
+        // =========================================================================
+        // 3. PARTICLE SYSTEM FOR AURA FARMING
+        // =========================================================================
+        const canvas = document.getElementById('auraCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function spawnAuraParticles(x, y, count = 36) {
+            const colors = ['#6CABDD', '#FFFFFF', '#D4AF37', '#38BDF8', '#34D399'];
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+                const speed = 3 + Math.random() * 7.5;
+                particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 1.5,
+                    radius: 2.5 + Math.random() * 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    decay: 0.018 + Math.random() * 0.015
+                });
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.14; // gravity
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = p.color;
+                ctx.fill();
+                ctx.restore();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        // =========================================================================
+        // 4. APPLICATION STATE & CORE LOGIC ("CHỌN TỚI KHI ĐÚNG" + EXAM 50)
+        // =========================================================================
+        let state = {
+            mode: 'chapter', // 'chapter' | 'all' | 'exam50'
+            selectedChapter: 1,
+            partFilter: 'ALL', // 'ALL' | 'MCQ' | 'TF'
+            currentIndex: 0,
+            activeList: [],
+            // progress[q.id] = { wrongAttempts: Set<number>, solved: boolean, firstTryCorrect: boolean }
+            progress: {},
+            auraPoints: 0,
+            streak: 0,
+            examTimerSeconds: 45 * 60,
+            examInterval: null,
+            examFinished: false
+        };
+
+        function getProgressRecord(qId) {
+            if (!state.progress[qId]) {
+                state.progress[qId] = {
+                    wrongAttempts: new Set(),
+                    solved: false,
+                    firstTryCorrect: false
+                };
+            }
+            return state.progress[qId];
+        }
+
+        function updateAuraUI() {
+            document.getElementById('auraPointsText').textContent = state.auraPoints.toLocaleString();
+            document.getElementById('streakText').textContent = `${state.streak} 🔥`;
+
+            let rank = "Rookie Etihad";
+            let rankColor = "text-white";
+            if (state.auraPoints >= 5000) {
+                rank = "ETIHAD GOD AURA 👑";
+                rankColor = "text-amber-300";
+            } else if (state.auraPoints >= 3000) {
+                rank = "De Bruyne Maestro";
+                rankColor = "text-purple-300";
+            } else if (state.auraPoints >= 1500) {
+                rank = "Haaland Beast";
+                rankColor = "text-emerald-300";
+            } else if (state.auraPoints >= 500) {
+                rank = "Pep's Tactician";
+                rankColor = "text-sky-300";
+            }
+
+            const rankEl = document.getElementById('auraRankText');
+            rankEl.textContent = rank;
+            rankEl.className = `text-xs sm:text-sm font-extrabold ${rankColor}`;
+
+            // Update screen edge aura intensity based on streak
+            const auraFrame = document.getElementById('auraFrame');
+            auraFrame.className = 'aura-frame';
+            if (state.streak >= 6) {
+                auraFrame.classList.add('aura-level-3');
+            } else if (state.streak >= 3) {
+                auraFrame.classList.add('aura-level-2');
+            } else {
+                auraFrame.classList.add('aura-level-1');
+            }
+        }
+
+        function renderChapterTabs() {
+            const container = document.getElementById('chapterTabs');
+            container.innerHTML = '';
+
+            for (let ch = 1; ch <= 9; ch++) {
+                const chQuestions = QUESTION_BANK.filter(q => q.ch === ch);
+                const solvedInCh = chQuestions.filter(q => state.progress[q.id]?.solved).length;
+                const isActive = state.mode === 'chapter' && state.selectedChapter === ch;
+
+                const btn = document.createElement('button');
+                btn.onclick = () => {
+                    state.mode = 'chapter';
+                    state.selectedChapter = ch;
+                    updateModeButtonsUI();
+                    buildActiveQuestionList();
+                };
+
+                btn.className = `flex-shrink-0 px-3.5 py-2 rounded-2xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 border ${
+                    isActive
+                        ? 'bg-gradient-to-r from-[#6CABDD] to-[#3B82F6] text-slate-950 border-white/60 shadow-lg shadow-sky-500/25 font-extrabold'
+                        : 'bg-white/5 hover:bg-white/15 text-slate-200 border-white/15'
+                }`;
+
+                btn.innerHTML = `
+                    <span>Ch.${ch}</span>
+                    <span class="px-1.5 py-0.5 rounded-md text-[10px] ${isActive ? 'bg-slate-950/20 text-slate-950' : 'bg-black/30 text-sky-300'}">
+                        ${solvedInCh}/${chQuestions.length}
+                    </span>
+                `;
+                container.appendChild(btn);
+            }
+        }
+
+        function updateModeButtonsUI() {
+            const chBtn = document.getElementById('modeChapterBtn');
+            const exBtn = document.getElementById('modeExam50Btn');
+            const allBtn = document.getElementById('modeAllBtn');
+            const chapterTabs = document.getElementById('chapterTabs');
+            const partFilter = document.getElementById('partFilterContainer');
+            const examBanner = document.getElementById('examBanner');
+
+            const activeClass = "px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer bg-gradient-to-r from-[#6CABDD] to-[#3B82F6] text-slate-950 shadow-lg shadow-sky-500/30";
+            const inactiveClass = "px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer liquid-glass-pill text-slate-200";
+
+            chBtn.className = state.mode === 'chapter' ? activeClass : inactiveClass;
+            allBtn.className = state.mode === 'all' ? activeClass : inactiveClass;
+            exBtn.className = state.mode === 'exam50'
+                ? "px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer bg-gradient-to-r from-amber-300 to-amber-500 text-slate-950 shadow-lg shadow-amber-500/30"
+                : "px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer liquid-glass-pill text-amber-300 border-amber-400/40";
+
+            if (state.mode === 'exam50') {
+                chapterTabs.classList.add('hidden');
+                partFilter.classList.add('hidden');
+                examBanner.classList.remove('hidden');
+            } else {
+                chapterTabs.classList.toggle('hidden', state.mode !== 'chapter');
+                partFilter.classList.remove('hidden');
+                examBanner.classList.add('hidden');
+                if (state.examInterval) clearInterval(state.examInterval);
+            }
+        }
+
+        function setMode(newMode) {
+            state.mode = newMode;
+            document.getElementById('examResultCard').classList.add('hidden');
+            updateModeButtonsUI();
+            renderChapterTabs();
+            buildActiveQuestionList();
+        }
+
+        function setPartFilter(filter) {
+            state.partFilter = filter;
+            ['ALL', 'MCQ', 'TF'].forEach(f => {
+                const el = document.getElementById(f === 'ALL' ? 'filterAll' : f === 'MCQ' ? 'filterMcq' : 'filterTf');
+                if (f === filter) {
+                    el.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white/25 text-white transition cursor-pointer";
+                } else {
+                    el.className = "px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer";
+                }
+            });
+            buildActiveQuestionList();
+        }
+
+        function buildActiveQuestionList() {
+            let list = [];
+            if (state.mode === 'chapter') {
+                list = QUESTION_BANK.filter(q => q.ch === state.selectedChapter);
+            } else if (state.mode === 'all') {
+                list = [...QUESTION_BANK];
+            }
+
+            if (state.mode !== 'exam50' && state.partFilter !== 'ALL') {
+                list = list.filter(q => q.type === state.partFilter);
+            }
+
+            state.activeList = list;
+            state.currentIndex = 0;
+            renderChapterTabs();
+            renderCurrentQuestion();
+            renderMatrixAndStats();
+        }
+
+        // Start Random 50-Question Exam Mode
+        function startRandom50Exam() {
+            state.mode = 'exam50';
+            state.examFinished = false;
+            document.getElementById('examResultCard').classList.add('hidden');
+
+            // Fisher-Yates shuffle on full bank and slice 50 questions
+            const pool = [...QUESTION_BANK];
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            const picked50 = pool.slice(0, 50);
+
+            // Reset progress specifically for these 50 exam questions so user starts fresh
+            picked50.forEach(q => {
+                state.progress[q.id] = {
+                    wrongAttempts: new Set(),
+                    solved: false,
+                    firstTryCorrect: false
+                };
+            });
+
+            state.activeList = picked50;
+            state.currentIndex = 0;
+            state.examTimerSeconds = 45 * 60;
+
+            updateModeButtonsUI();
+            renderCurrentQuestion();
+            renderMatrixAndStats();
+
+            if (state.examInterval) clearInterval(state.examInterval);
+            updateExamTimerDisplay();
+            state.examInterval = setInterval(() => {
+                if (state.examFinished) return;
+                state.examTimerSeconds--;
+                updateExamTimerDisplay();
+                if (state.examTimerSeconds <= 0) {
+                    finishExam50();
+                }
+            }, 1000);
+        }
+
+        function updateExamTimerDisplay() {
+            const mins = Math.floor(Math.max(0, state.examTimerSeconds) / 60);
+            const secs = Math.max(0, state.examTimerSeconds) % 60;
+            document.getElementById('examTimer').textContent =
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function finishExam50() {
+            state.examFinished = true;
+            if (state.examInterval) clearInterval(state.examInterval);
+
+            const total = state.activeList.length;
+            const firstTryCount = state.activeList.filter(q => state.progress[q.id]?.firstTryCorrect).length;
+            const solvedCount = state.activeList.filter(q => state.progress[q.id]?.solved).length;
+            const score10 = ((firstTryCount / total) * 10).toFixed(2);
+            const bonusAura = firstTryCount * 50;
+
+            state.auraPoints += bonusAura;
+            updateAuraUI();
+
+            document.getElementById('examFinalScore').textContent = `${firstTryCount} / ${total}`;
+            document.getElementById('resFirstTry').textContent = firstTryCount;
+            document.getElementById('resScale10').textContent = score10;
+            document.getElementById('resAuraEarned').textContent = `+${bonusAura}`;
+
+            let msg = "Tiếp tục farm Aura để chinh phục cột mốc 9+ nhé!";
+            if (score10 >= 9) msg = "ĐẲNG CẤP ETIHAD GOD! Bạn đã làm chủ hoàn toàn MARK101! 🏆";
+            else if (score10 >= 7.5) msg = "PHONG ĐỘ HỦY DIỆT! Sẵn sàng càn quét phòng thi! ⚡";
+            document.getElementById('examFinalMessage').textContent = msg;
+
+            document.getElementById('examResultCard').classList.remove('hidden');
+            playCrystalCorrectChime(bonusAura);
+            spawnAuraParticles(window.innerWidth / 2, window.innerHeight / 3, 70);
+        }
+
+        function closeExamResult() {
+            document.getElementById('examResultCard').classList.add('hidden');
+        }
+
+        function renderCurrentQuestion() {
+            const q = state.activeList[state.currentIndex];
+            if (!q) return;
+
+            const card = document.getElementById('questionCard');
+            card.classList.remove('card-enter');
+            void card.offsetWidth;
+            card.classList.add('card-enter');
+
+            document.getElementById('qChapterBadge').textContent = CHAPTER_NAMES[q.ch];
+            document.getElementById('qPartBadge').textContent = q.type === 'MCQ'
+                ? 'Phần I: Lựa chọn 1 đáp án đúng nhất'
+                : 'Phần II: Đúng hay Sai?';
+
+            document.getElementById('qCurrentNum').textContent = state.currentIndex + 1;
+            document.getElementById('qTotalNum').textContent = state.activeList.length;
+            document.getElementById('questionText').textContent = q.q;
+
+            const rec = getProgressRecord(q.id);
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            q.opts.forEach((optText, idx) => {
+                const optBtn = document.createElement('button');
+                optBtn.type = 'button';
+
+                const isWrong = rec.wrongAttempts.has(idx);
+                const isCorrectRevealed = rec.solved && idx === q.ans;
+
+                let stateClasses = 'option-glass rounded-2xl p-4 sm:p-4.5 text-left flex items-center justify-between gap-3 w-full';
+                if (isWrong) stateClasses += ' option-wrong';
+                if (isCorrectRevealed) stateClasses += ' option-correct';
+                if (rec.solved && !isCorrectRevealed) stateClasses += ' option-disabled opacity-60 cursor-default';
+
+                optBtn.className = stateClasses;
+
+                let statusBadge = '';
+                if (isCorrectRevealed) {
+                    statusBadge = `<span class="flex-shrink-0 px-2.5 py-1 rounded-full bg-emerald-400/25 border border-emerald-300/60 text-emerald-200 text-xs font-black">✓ ĐÚNG</span>`;
+                } else if (isWrong) {
+                    statusBadge = `<span class="flex-shrink-0 px-2.5 py-1 rounded-full bg-rose-500/30 border border-rose-400/60 text-rose-200 text-xs font-extrabold">✕ SAI • CHỌN LẠI</span>`;
+                }
+
+                optBtn.innerHTML = `
+                    <span class="text-sm sm:text-base font-medium text-white leading-snug">${optText}</span>
+                    ${statusBadge}
+                `;
+
+                optBtn.onclick = (e) => handleOptionSelect(idx, e);
+                optionsContainer.appendChild(optBtn);
+            });
+
+            // Feedback box visibility
+            const feedbackBox = document.getElementById('feedbackBox');
+            if (rec.solved) {
+                feedbackBox.classList.remove('hidden');
+                document.getElementById('explanationText').textContent = q.exp;
+                document.getElementById('attemptBadge').textContent = rec.wrongAttempts.size === 0
+                    ? '⚡ Chuẩn ngay lần đầu!'
+                    : `Đã tìm ra đáp án sau ${rec.wrongAttempts.size + 1} lần chọn`;
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+
+            document.getElementById('prevBtn').disabled = state.currentIndex === 0;
+        }
+
+        // Core Practice-Until-Correct Handler
+        function handleOptionSelect(selectedIdx, event) {
+            const q = state.activeList[state.currentIndex];
+            const rec = getProgressRecord(q.id);
+
+            // If already solved or this specific wrong option was already clicked, ignore
+            if (rec.solved || rec.wrongAttempts.has(selectedIdx)) return;
+
+            if (selectedIdx === q.ans) {
+                // CORRECT!
+                rec.solved = true;
+                let gained = 40;
+                if (rec.wrongAttempts.size === 0) {
+                    rec.firstTryCorrect = true;
+                    state.streak += 1;
+                    const streakBonus = Math.min(state.streak * 25, 250);
+                    gained = 100 + streakBonus;
+                    state.auraPoints += gained;
+                } else {
+                    // Solved after retry
+                    state.auraPoints += gained;
+                }
+
+                updateAuraUI();
+                playCrystalCorrectChime(gained);
+
+                // Speak out why this answer is correct right after the crystal chime
+                setTimeout(() => {
+                    speakExplanationText(q.exp, false);
+                }, 320);
+
+                // Particle burst from click coordinates
+                const x = event?.clientX || window.innerWidth / 2;
+                const y = event?.clientY || window.innerHeight / 2;
+                spawnAuraParticles(x, y, 42);
+
+                renderCurrentQuestion();
+                renderMatrixAndStats();
+                if (state.mode === 'chapter') renderChapterTabs();
+            } else {
+                // WRONG! Mark this option wrong, shake, play buzzer, allow retry!
+                rec.wrongAttempts.add(selectedIdx);
+                state.streak = 0;
+                updateAuraUI();
+                playWrongSound();
+
+                renderCurrentQuestion();
+                renderMatrixAndStats();
+            }
+        }
+
+        function nextQuestion() {
+            if (state.currentIndex < state.activeList.length - 1) {
+                stopVoiceSpeech();
+                state.currentIndex++;
+                renderCurrentQuestion();
+                renderMatrixAndStats();
+            }
+        }
+
+        function prevQuestion() {
+            if (state.currentIndex > 0) {
+                stopVoiceSpeech();
+                state.currentIndex--;
+                renderCurrentQuestion();
+                renderMatrixAndStats();
+            }
+        }
+
+        function resetCurrentChapterProgress() {
+            state.activeList.forEach(q => {
+                delete state.progress[q.id];
+            });
+            state.currentIndex = 0;
+            renderCurrentQuestion();
+            renderMatrixAndStats();
+            if (state.mode === 'chapter') renderChapterTabs();
+        }
+
+        function renderMatrixAndStats() {
+            const matrix = document.getElementById('questionMatrix');
+            matrix.innerHTML = '';
+
+            let solvedCount = 0;
+
+            state.activeList.forEach((q, idx) => {
+                const rec = state.progress[q.id];
+                const isSolved = rec?.solved;
+                const hasWrong = rec && rec.wrongAttempts.size > 0;
+                const isCurrent = idx === state.currentIndex;
+
+                if (isSolved) solvedCount++;
+
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                cell.textContent = idx + 1;
+
+                let cellStyle = 'h-9 rounded-xl text-xs font-extrabold transition-all cursor-pointer border ';
+                if (isCurrent) {
+                    cellStyle += 'bg-[#6CABDD] text-slate-950 border-white scale-105 shadow-md shadow-sky-400/40';
+                } else if (isSolved) {
+                    cellStyle += 'bg-emerald-500/25 text-emerald-200 border-emerald-400/50 hover:bg-emerald-500/35';
+                } else if (hasWrong) {
+                    cellStyle += 'bg-rose-500/25 text-rose-200 border-rose-400/50 hover:bg-rose-500/35';
+                } else {
+                    cellStyle += 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/15';
+                }
+
+                cell.className = cellStyle;
+                cell.onclick = () => {
+                    state.currentIndex = idx;
+                    renderCurrentQuestion();
+                    renderMatrixAndStats();
+                };
+                matrix.appendChild(cell);
+            });
+
+            const total = state.activeList.length;
+            const percent = total > 0 ? Math.round((solvedCount / total) * 100) : 0;
+
+            document.getElementById('progressPercentText').textContent = `${percent}%`;
+            document.getElementById('progressBarFill').style.width = `${percent}%`;
+            document.getElementById('solvedCountText').textContent = solvedCount;
+            document.getElementById('remainingCountText').textContent = total - solvedCount;
+
+            if (state.mode === 'exam50') {
+                document.getElementById('examAnsweredCount').textContent = solvedCount;
+            }
+        }
+
+        // Keyboard shortcuts (Left/Right arrows & 1-4 / A-E)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextQuestion();
+            else if (e.key === 'ArrowLeft') prevQuestion();
+            else {
+                const keyMap = { '1': 0, 'a': 0, '2': 1, 'b': 1, '3': 2, 'c': 2, '4': 3, 'd': 3, '5': 4, 'e': 4 };
+                const idx = keyMap[e.key.toLowerCase()];
+                if (idx !== undefined) {
+                    const q = state.activeList[state.currentIndex];
+                    if (q && idx < q.opts.length) {
+                        handleOptionSelect(idx, null);
+                    }
+                }
+            }
+        });
+
+        // Boot App on Window Load
+        window.onload = function () {
+            animateParticles();
+            updateAuraUI();
+            renderChapterTabs();
+            buildActiveQuestionList();
+        };
+    </script>
+</body>
+</html>
